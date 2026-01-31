@@ -1,0 +1,58 @@
+/// Customer master data. ~280 B2B customers across 6 segments (General Contractors, Specialty Contractors, Retail/Hardware Stores, Facilities Management, Government/Institutional, Small Accounts). Includes payment terms and credit limits. Key column: CustomerID.
+table Customers
+	lineageTag: 7f4197de-0664-4ca8-b1a6-e400f617142b
+
+	column CustomerID
+		dataType: string
+		lineageTag: 6374a33e-c1bd-45c6-874a-f903a051dc62
+		sourceColumn: CustomerID
+
+	column CustomerName
+		dataType: string
+		lineageTag: 6cd778dd-f471-4aeb-ba77-85650c3371c5
+		sourceColumn: CustomerName
+
+	column Segment
+		dataType: string
+		lineageTag: 7f695625-963f-457b-b0f3-cbb56ddcec1e
+		sourceColumn: Segment
+
+	column City
+		dataType: string
+		lineageTag: 5064bd2c-febf-4ca8-b7c7-5f9f21a01ef7
+		sourceColumn: City
+
+	column State
+		dataType: string
+		lineageTag: b8a9eed9-f7e1-404f-ac9b-74c6b7cf0008
+		sourceColumn: State
+
+	column Country
+		dataType: string
+		lineageTag: e41708b4-5e00-4c6f-9ed9-3ee8ff5d95c7
+		sourceColumn: Country
+
+	column PaymentTermsDays
+		dataType: int64
+		lineageTag: f75df648-2d6e-4e2a-a234-3c0fff4c6621
+		summarizeBy: none
+		sourceColumn: PaymentTermsDays
+
+	column CreditLimit
+		dataType: double
+		formatString: $#,##0
+		lineageTag: 4bbdf95a-71ce-460a-be77-ecb51bfd376a
+		sourceColumn: CreditLimit
+
+	partition Customers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Projects\financial-dashboards\data\Customers.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"PaymentTermsDays", Int64.Type}, {"CreditLimit", type number}})
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+

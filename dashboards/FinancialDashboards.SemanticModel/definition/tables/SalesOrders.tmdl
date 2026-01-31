@@ -1,0 +1,53 @@
+/// Sales order headers. ~34,500 orders across 2023-2025. Status values: Closed (fulfilled), Cancelled (~2%). Links to Customers (who ordered), Warehouses (fulfillment location), and DateTable (order timing). Key column: OrderID.
+table SalesOrders
+	lineageTag: 8f1cb4fa-5a92-4191-9c73-ca2824217d64
+
+	column OrderID
+		dataType: string
+		lineageTag: e8f62ead-aa43-488f-b686-3cf4c344291e
+		sourceColumn: OrderID
+
+	column OrderDate
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 30817d5d-dad5-403b-9d09-e2df78b1cb68
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: string
+		lineageTag: 19de3fe9-b467-4fca-96a7-0d1610a3d7f8
+		sourceColumn: CustomerID
+
+	column WarehouseID
+		dataType: string
+		lineageTag: 5c5f27b5-13a1-4886-92d2-fa88913710b9
+		sourceColumn: WarehouseID
+
+	column OrderTotal
+		dataType: double
+		formatString: $#,##0.00
+		lineageTag: 3195a242-abe7-4902-a9bc-b75a2b4f6f15
+		sourceColumn: OrderTotal
+
+	column Status
+		dataType: string
+		lineageTag: 2b8ec491-fae7-4faa-8b8c-f18f389e5627
+		sourceColumn: Status
+
+	partition SalesOrders = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Projects\financial-dashboards\data\SalesOrders.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"OrderDate", type date}, {"OrderTotal", type number}})
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+

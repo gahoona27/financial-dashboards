@@ -1,0 +1,609 @@
+/// Container for all DAX measures. This table is hidden and holds no data - it exists only to organize measures into display folders: Sales, Cost & Margin, Year-over-Year, Freight, Inventory, Cash Flow, Accounts Receivable, Accounts Payable, KPI, and Purchasing.
+table _Measures
+	isHidden
+	lineageTag: 83d02ab8-b32b-4350-915f-519338f867f6
+
+	/// Total revenue from non-cancelled sales order lines
+	measure 'Total Revenue' =
+			CALCULATE(
+			    SUM(SalesOrderLines[LineTotal]),
+			    SalesOrders[Status] <> "Cancelled"
+			)
+		formatString: $#,##0
+		displayFolder: Sales
+		lineageTag: 1e7f9444-1c55-427d-87a4-c36e904757b5
+
+	/// Count of non-cancelled sales orders
+	measure 'Total Orders' =
+			CALCULATE(
+			    DISTINCTCOUNT(SalesOrders[OrderID]),
+			    SalesOrders[Status] <> "Cancelled"
+			)
+		formatString: #,##0
+		displayFolder: Sales
+		lineageTag: a91556f7-d0f6-4ef7-ad71-87512076d99c
+
+	/// Average revenue per order
+	measure 'Avg Order Value' = DIVIDE([Total Revenue], [Total Orders])
+		formatString: $#,##0
+		displayFolder: Sales
+		lineageTag: 7ca0b51f-caa2-4af8-9441-489585c9e894
+
+	measure 'Total Units Sold' =
+			CALCULATE(
+			    SUM(SalesOrderLines[Quantity]),
+			    SalesOrders[Status] <> "Cancelled"
+			)
+		formatString: #,##0
+		displayFolder: Sales
+		lineageTag: b6402154-577e-4e2f-a1d7-e22b6b086c7b
+
+	measure 'Total Lines' =
+			CALCULATE(
+			    COUNTROWS(SalesOrderLines),
+			    SalesOrders[Status] <> "Cancelled"
+			)
+		formatString: #,##0
+		displayFolder: Sales
+		lineageTag: 2529c715-b104-4f01-b7f2-19cd24215886
+
+	measure 'Avg Lines per Order' = DIVIDE([Total Lines], [Total Orders])
+		formatString: #,##0.0
+		displayFolder: Sales
+		lineageTag: 5787073d-995a-4530-b17f-f653118984ef
+
+	measure 'Cancelled Orders' =
+			CALCULATE(
+			    COUNTROWS(SalesOrders),
+			    SalesOrders[Status] = "Cancelled"
+			)
+		formatString: #,##0
+		displayFolder: Sales
+		lineageTag: 486619a9-e128-4b6b-8922-4c5eb6156720
+
+	measure 'Cancel Rate' = DIVIDE([Cancelled Orders], COUNTROWS(SalesOrders))
+		formatString: 0.0%
+		displayFolder: Sales
+		lineageTag: a88e5ba8-e8dd-44eb-8fe9-7ba9d047eaf6
+
+	/// Cost of goods sold from SalesOrderLines.UnitCost
+	measure 'Total COGS' =
+			CALCULATE(
+			    SUMX(SalesOrderLines, SalesOrderLines[Quantity] * SalesOrderLines[UnitCost]),
+			    SalesOrders[Status] <> "Cancelled"
+			)
+		formatString: $#,##0
+		displayFolder: Cost & Margin
+		lineageTag: fb592e30-a7f8-4660-a328-b6a84f2b7667
+
+	measure 'Gross Profit' = [Total Revenue] - [Total COGS]
+		formatString: $#,##0
+		displayFolder: Cost & Margin
+		lineageTag: 05fe938c-9a8a-4568-8c3f-942016ce6853
+
+	measure 'Gross Margin %' = DIVIDE([Gross Profit], [Total Revenue])
+		formatString: 0.0%
+		displayFolder: Cost & Margin
+		lineageTag: bf6deafa-88e8-4d50-b379-5f4fc2efb03c
+
+	measure 'Avg Unit Margin' = DIVIDE([Gross Profit], [Total Units Sold])
+		formatString: $#,##0.00
+		displayFolder: Cost & Margin
+		lineageTag: f2cab14b-1638-4427-bbac-560976ad8177
+
+	measure 'PY Revenue' = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(DateTable[Date]))
+		formatString: $#,##0
+		displayFolder: Year-over-Year
+		lineageTag: 104179c8-ee28-4c43-86f4-f51cca91e127
+
+	measure 'Revenue YoY $' = [Total Revenue] - [PY Revenue]
+		formatString: $#,##0
+		displayFolder: Year-over-Year
+		lineageTag: 48cf2125-3cda-4a7a-9b9d-a919a7469911
+
+	measure 'Revenue YoY %' = DIVIDE([Revenue YoY $], [PY Revenue])
+		formatString: 0.0%
+		displayFolder: Year-over-Year
+		lineageTag: a9c113f6-20b4-46ed-9ed2-b46ff8a80d57
+
+	measure 'PY Gross Margin %' = CALCULATE([Gross Margin %], SAMEPERIODLASTYEAR(DateTable[Date]))
+		formatString: 0.0%
+		displayFolder: Year-over-Year
+		lineageTag: e45ef71b-7241-43a4-a8c9-b67d8494c4f0
+
+	/// Margin change in percentage points
+	measure 'Margin Change pp' = [Gross Margin %] - [PY Gross Margin %]
+		formatString: 0.0 pp;-0.0 pp;0.0 pp
+		displayFolder: Year-over-Year
+		lineageTag: 85b6d381-5ba3-4509-a29d-bfd053f9ff63
+
+	measure 'PY Orders' = CALCULATE([Total Orders], SAMEPERIODLASTYEAR(DateTable[Date]))
+		formatString: #,##0
+		displayFolder: Year-over-Year
+		lineageTag: fd59feb8-37c0-4cc7-a1da-a9c24ee94431
+
+	measure 'Orders YoY %' = DIVIDE([Total Orders] - [PY Orders], [PY Orders])
+		formatString: 0.0%
+		displayFolder: Year-over-Year
+		lineageTag: 9ab52598-cb52-4568-a0d8-0a18cec8d4fc
+
+	measure 'PY COGS' = CALCULATE([Total COGS], SAMEPERIODLASTYEAR(DateTable[Date]))
+		formatString: $#,##0
+		displayFolder: Year-over-Year
+		lineageTag: 5c5182de-ffad-4f09-9a3c-c93e85e896d4
+
+	measure 'Total Freight Cost' = SUM(Shipments[FreightCost])
+		formatString: $#,##0
+		displayFolder: Freight
+		lineageTag: 375bd786-33c3-4971-abf9-9ffc1b9e3812
+
+	measure 'Avg Freight per Shipment' = AVERAGE(Shipments[FreightCost])
+		formatString: $#,##0
+		displayFolder: Freight
+		lineageTag: 22e04306-d09c-45dd-b434-44317c82b4cd
+
+	measure 'Freight % of Revenue' = DIVIDE([Total Freight Cost], [Total Revenue])
+		formatString: 0.0%
+		displayFolder: Freight
+		lineageTag: 0b0abf45-e60e-4031-aac2-2529a39b5d60
+
+	measure 'Total Shipments' = COUNTROWS(Shipments)
+		formatString: #,##0
+		displayFolder: Freight
+		lineageTag: 4d77e69a-a2b4-4a24-8c5e-1165506addce
+
+	measure 'Total Weight Shipped' = SUM(Shipments[TotalWeight])
+		formatString: #,##0 lbs
+		displayFolder: Freight
+		lineageTag: 36a7ffe4-8a25-4cf0-a632-c74ee6f5cddb
+
+	measure 'On-Time Deliveries' =
+			CALCULATE(
+			    COUNTROWS(Shipments),
+			    Shipments[DeliveryDate] <= Shipments[PromisedDate]
+			)
+		formatString: #,##0
+		displayFolder: Freight
+		lineageTag: ecce8561-344d-4f7f-913b-edff5e2dc801
+
+	measure 'On-Time Rate' = DIVIDE([On-Time Deliveries], [Total Shipments])
+		formatString: 0.0%
+		displayFolder: Freight
+		lineageTag: 063aabd7-4dee-4aa3-9883-8bf4e63d75f9
+
+	measure 'Late Deliveries' =
+			CALCULATE(
+			    COUNTROWS(Shipments),
+			    Shipments[DeliveryDate] > Shipments[PromisedDate]
+			)
+		formatString: #,##0
+		displayFolder: Freight
+		lineageTag: 66da04fa-2ead-4912-95a2-1fb64485ed87
+
+	measure 'Avg Days Late' =
+			AVERAGEX(
+			    FILTER(Shipments, Shipments[DeliveryDate] > Shipments[PromisedDate]),
+			    DATEDIFF(Shipments[PromisedDate], Shipments[DeliveryDate], DAY)
+			)
+		formatString: 0.0
+		displayFolder: Freight
+		lineageTag: 46a748e8-7c49-41c3-ad66-49f646cd5ce5
+
+	measure 'Current Inventory Value' =
+			VAR _LastDate = CALCULATE(
+			    MAX(InventorySnapshots[SnapshotDate]),
+			    USERELATIONSHIP(InventorySnapshots[SnapshotDate], DateTable[Date])
+			)
+			RETURN CALCULATE(
+			    SUM(InventorySnapshots[TotalValue]),
+			    InventorySnapshots[SnapshotDate] = _LastDate
+			)
+		formatString: $#,##0
+		displayFolder: Inventory
+		lineageTag: a3d0b520-1a37-4c68-aedb-f1b7fb662379
+
+	measure 'Current Inventory Units' =
+			VAR _LastDate = CALCULATE(
+			    MAX(InventorySnapshots[SnapshotDate]),
+			    USERELATIONSHIP(InventorySnapshots[SnapshotDate], DateTable[Date])
+			)
+			RETURN CALCULATE(
+			    SUM(InventorySnapshots[QuantityOnHand]),
+			    InventorySnapshots[SnapshotDate] = _LastDate
+			)
+		formatString: #,##0
+		displayFolder: Inventory
+		lineageTag: 4f604537-5c69-4b4a-9793-7a4e535fe87e
+
+	measure 'Inventory Turnover' =
+			VAR _COGS = [Total COGS]
+			VAR _AvgInv = CALCULATE(
+			    AVERAGEX(
+			        VALUES(InventorySnapshots[SnapshotDate]),
+			        CALCULATE(SUM(InventorySnapshots[TotalValue]))
+			    ),
+			    USERELATIONSHIP(InventorySnapshots[SnapshotDate], DateTable[Date])
+			)
+			RETURN DIVIDE(_COGS, _AvgInv)
+		formatString: 0.0x
+		displayFolder: Inventory
+		lineageTag: b36ed8ab-cb0f-4164-b71c-fa93fb63cfd6
+
+	measure 'Days of Supply' = DIVIDE(365, [Inventory Turnover])
+		formatString: 0
+		displayFolder: Inventory
+		lineageTag: f835f957-87e2-49df-8afe-2e3cc75c8c12
+
+	measure 'Slow-Moving SKUs' =
+			VAR _LastDate = CALCULATE(
+			    MAX(InventorySnapshots[SnapshotDate]),
+			    USERELATIONSHIP(InventorySnapshots[SnapshotDate], DateTable[Date])
+			)
+			RETURN CALCULATE(
+			    DISTINCTCOUNT(InventorySnapshots[ProductID]),
+			    InventorySnapshots[SnapshotDate] = _LastDate,
+			    InventorySnapshots[QuantityOnHand] > 0,
+			    InventorySnapshots[QuantityOnHand] <= 3
+			)
+		formatString: #,##0
+		displayFolder: Inventory
+		lineageTag: e24a27b0-75f5-4e06-96a4-f42b557fd7bb
+
+	measure 'Stockout SKUs' =
+			VAR _LastDate = CALCULATE(
+			    MAX(InventorySnapshots[SnapshotDate]),
+			    USERELATIONSHIP(InventorySnapshots[SnapshotDate], DateTable[Date])
+			)
+			RETURN CALCULATE(
+			    DISTINCTCOUNT(InventorySnapshots[ProductID]),
+			    InventorySnapshots[SnapshotDate] = _LastDate,
+			    InventorySnapshots[QuantityOnHand] = 0
+			)
+		formatString: #,##0
+		displayFolder: Inventory
+		lineageTag: 4d3978cd-a928-4f1d-8179-eea2677b6573
+
+	measure 'Cash Received' =
+			CALCULATE(
+			    SUM(PaymentsReceived[Amount]),
+			    USERELATIONSHIP(PaymentsReceived[PaymentDate], DateTable[Date])
+			)
+		formatString: $#,##0
+		displayFolder: Cash Flow
+		lineageTag: 6d265c30-2206-487c-aa6d-5dd3ca4d8add
+
+	measure 'Cash Paid' =
+			CALCULATE(
+			    SUM(PaymentsMade[Amount]),
+			    USERELATIONSHIP(PaymentsMade[PaymentDate], DateTable[Date])
+			)
+		formatString: $#,##0
+		displayFolder: Cash Flow
+		lineageTag: 0e7f8427-6713-45f4-861d-e304371db16a
+
+	measure 'Net Cash Flow' = [Cash Received] - [Cash Paid]
+		formatString: $#,##0
+		displayFolder: Cash Flow
+		lineageTag: fa87ed31-6a83-4e34-8095-d1d7f6f1e7a0
+
+	measure 'Cumulative Cash Flow' =
+			CALCULATE(
+			    [Net Cash Flow],
+			    FILTER(
+			        ALL(DateTable),
+			        DateTable[Date] <= MAX(DateTable[Date])
+			    )
+			)
+		formatString: $#,##0
+		displayFolder: Cash Flow
+		lineageTag: c9af962a-974e-450f-909d-26e90b3b1874
+
+	/// Days Sales Outstanding. AR Balance divided by daily revenue.
+	measure DSO =
+			VAR _DailyRevenue = DIVIDE([Total Revenue], 365)
+			RETURN DIVIDE([AR Balance], _DailyRevenue)
+		formatString: 0
+		displayFolder: Cash Flow
+		lineageTag: b17cdf86-c261-41d4-a6d5-1eb246f102dc
+
+	/// Days Payable Outstanding. AP Balance divided by daily COGS.
+	measure DPO =
+			VAR _DailyCOGS = DIVIDE([Total COGS], 365)
+			RETURN DIVIDE([AP Balance], _DailyCOGS)
+		formatString: 0
+		displayFolder: Cash Flow
+		lineageTag: 45cc2266-3a19-4e0f-8247-e65949781846
+
+	/// Cash Conversion Cycle
+	measure CCC = [DSO] + [Days of Supply] - [DPO]
+		formatString: 0
+		displayFolder: Cash Flow
+		lineageTag: b7195ca6-989a-4361-9b3a-234ed65dfb81
+
+	measure 'AR Balance' =
+			VAR _MaxDate = MAX(DateTable[Date])
+			RETURN SUMX(
+			    FILTER(
+			        ALL(SalesOrders),
+			        SalesOrders[Status] <> "Cancelled" && SalesOrders[OrderDate] <= _MaxDate
+			    ),
+			    VAR _Owed = SalesOrders[OrderTotal]
+			    VAR _OID = SalesOrders[OrderID]
+			    VAR _Paid = CALCULATE(SUM(PaymentsReceived[Amount]), REMOVEFILTERS(), PaymentsReceived[OrderID] = _OID, PaymentsReceived[PaymentDate] <= _MaxDate)
+			    RETURN MAX(_Owed - _Paid, 0)
+			)
+		formatString: $#,##0
+		displayFolder: Accounts Receivable
+		lineageTag: 1494d22f-6544-41cc-9c8b-5313410b6496
+
+	measure 'AR Current' =
+			VAR _MaxDate = MAX(DateTable[Date])
+			RETURN SUMX(
+			    FILTER(
+			        ALL(SalesOrders),
+			        SalesOrders[Status] <> "Cancelled" && SalesOrders[OrderDate] <= _MaxDate
+			    ),
+			    VAR _Owed = SalesOrders[OrderTotal]
+			    VAR _OID = SalesOrders[OrderID]
+			    VAR _Paid = CALCULATE(SUM(PaymentsReceived[Amount]), REMOVEFILTERS(), PaymentsReceived[OrderID] = _OID, PaymentsReceived[PaymentDate] <= _MaxDate)
+			    VAR _DaysOut = DATEDIFF(SalesOrders[OrderDate], _MaxDate, DAY)
+			    RETURN IF(_Owed > _Paid && _DaysOut <= 30, _Owed - _Paid, 0)
+			)
+		formatString: $#,##0
+		displayFolder: Accounts Receivable
+		lineageTag: 6c96af01-3d94-42ff-b0ee-c64e54c4c1a2
+
+	measure 'AR 31-60 Days' =
+			VAR _MaxDate = MAX(DateTable[Date])
+			RETURN SUMX(
+			    FILTER(
+			        ALL(SalesOrders),
+			        SalesOrders[Status] <> "Cancelled" && SalesOrders[OrderDate] <= _MaxDate
+			    ),
+			    VAR _Owed = SalesOrders[OrderTotal]
+			    VAR _OID = SalesOrders[OrderID]
+			    VAR _Paid = CALCULATE(SUM(PaymentsReceived[Amount]), REMOVEFILTERS(), PaymentsReceived[OrderID] = _OID, PaymentsReceived[PaymentDate] <= _MaxDate)
+			    VAR _DaysOut = DATEDIFF(SalesOrders[OrderDate], _MaxDate, DAY)
+			    RETURN IF(_Owed > _Paid && _DaysOut > 30 && _DaysOut <= 60, _Owed - _Paid, 0)
+			)
+		formatString: $#,##0
+		displayFolder: Accounts Receivable
+		lineageTag: aa415b77-6595-4093-8453-c86c15f02c09
+
+	measure 'AR 61-90 Days' =
+			VAR _MaxDate = MAX(DateTable[Date])
+			RETURN SUMX(
+			    FILTER(
+			        ALL(SalesOrders),
+			        SalesOrders[Status] <> "Cancelled" && SalesOrders[OrderDate] <= _MaxDate
+			    ),
+			    VAR _Owed = SalesOrders[OrderTotal]
+			    VAR _OID = SalesOrders[OrderID]
+			    VAR _Paid = CALCULATE(SUM(PaymentsReceived[Amount]), REMOVEFILTERS(), PaymentsReceived[OrderID] = _OID, PaymentsReceived[PaymentDate] <= _MaxDate)
+			    VAR _DaysOut = DATEDIFF(SalesOrders[OrderDate], _MaxDate, DAY)
+			    RETURN IF(_Owed > _Paid && _DaysOut > 60 && _DaysOut <= 90, _Owed - _Paid, 0)
+			)
+		formatString: $#,##0
+		displayFolder: Accounts Receivable
+		lineageTag: 2fd167b9-f9e5-4861-83d0-f030d2159c04
+
+	measure 'AR 90+ Days' =
+			VAR _MaxDate = MAX(DateTable[Date])
+			RETURN SUMX(
+			    FILTER(
+			        ALL(SalesOrders),
+			        SalesOrders[Status] <> "Cancelled" && SalesOrders[OrderDate] <= _MaxDate
+			    ),
+			    VAR _Owed = SalesOrders[OrderTotal]
+			    VAR _OID = SalesOrders[OrderID]
+			    VAR _Paid = CALCULATE(SUM(PaymentsReceived[Amount]), REMOVEFILTERS(), PaymentsReceived[OrderID] = _OID, PaymentsReceived[PaymentDate] <= _MaxDate)
+			    VAR _DaysOut = DATEDIFF(SalesOrders[OrderDate], _MaxDate, DAY)
+			    RETURN IF(_Owed > _Paid && _DaysOut > 90, _Owed - _Paid, 0)
+			)
+		formatString: $#,##0
+		displayFolder: Accounts Receivable
+		lineageTag: f0a290e8-008f-472b-ac0c-b82f3df584c1
+
+	measure 'Avg Days to Pay' =
+			AVERAGEX(
+			    PaymentsReceived,
+			    VAR _OrderDate = LOOKUPVALUE(SalesOrders[OrderDate], SalesOrders[OrderID], PaymentsReceived[OrderID])
+			    RETURN DATEDIFF(_OrderDate, PaymentsReceived[PaymentDate], DAY)
+			)
+		formatString: 0
+		displayFolder: Accounts Receivable
+		lineageTag: 903b5d94-0d94-4859-9efb-c6959e60523f
+
+	/// Orders 90+ days old with zero payment
+	measure 'Bad Debt' =
+			VAR _MaxDate = MAX(DateTable[Date])
+			RETURN SUMX(
+			    FILTER(
+			        ALL(SalesOrders),
+			        SalesOrders[Status] <> "Cancelled" && SalesOrders[OrderDate] <= _MaxDate
+			    ),
+			    VAR _Owed = SalesOrders[OrderTotal]
+			    VAR _OID = SalesOrders[OrderID]
+			    VAR _Paid = CALCULATE(SUM(PaymentsReceived[Amount]), REMOVEFILTERS(), PaymentsReceived[OrderID] = _OID)
+			    VAR _DaysOut = DATEDIFF(SalesOrders[OrderDate], _MaxDate, DAY)
+			    RETURN IF(_Paid = 0 && _DaysOut > 90, _Owed, 0)
+			)
+		formatString: $#,##0
+		displayFolder: Accounts Receivable
+		lineageTag: 7e70b270-2cb8-4a31-8d19-f5662412fbda
+
+	measure 'AP Balance' =
+			VAR _MaxDate = MAX(DateTable[Date])
+			RETURN SUMX(
+			    FILTER(
+			        ALL(PurchaseOrders),
+			        PurchaseOrders[Status] <> "Cancelled" && PurchaseOrders[PODate] <= _MaxDate
+			    ),
+			    VAR _Owed = PurchaseOrders[POTotal]
+			    VAR _PID = PurchaseOrders[POID]
+			    VAR _Paid = CALCULATE(SUM(PaymentsMade[Amount]), REMOVEFILTERS(), PaymentsMade[POID] = _PID, PaymentsMade[PaymentDate] <= _MaxDate)
+			    RETURN MAX(_Owed - _Paid, 0)
+			)
+		formatString: $#,##0
+		displayFolder: Accounts Payable
+		lineageTag: e8d741ec-ca9f-4bb7-ae2c-2f6e6aa4d8d2
+
+	measure 'AP Current' =
+			VAR _MaxDate = MAX(DateTable[Date])
+			RETURN SUMX(
+			    FILTER(
+			        ALL(PurchaseOrders),
+			        PurchaseOrders[Status] <> "Cancelled" && PurchaseOrders[PODate] <= _MaxDate
+			    ),
+			    VAR _Owed = PurchaseOrders[POTotal]
+			    VAR _PID = PurchaseOrders[POID]
+			    VAR _Paid = CALCULATE(SUM(PaymentsMade[Amount]), REMOVEFILTERS(), PaymentsMade[POID] = _PID, PaymentsMade[PaymentDate] <= _MaxDate)
+			    VAR _DaysOut = DATEDIFF(PurchaseOrders[PODate], _MaxDate, DAY)
+			    RETURN IF(_Owed > _Paid && _DaysOut <= 30, _Owed - _Paid, 0)
+			)
+		formatString: $#,##0
+		displayFolder: Accounts Payable
+		lineageTag: 2e42c3bc-ef20-444e-a27b-449d01a76c48
+
+	measure 'AP 31-60 Days' =
+			VAR _MaxDate = MAX(DateTable[Date])
+			RETURN SUMX(
+			    FILTER(
+			        ALL(PurchaseOrders),
+			        PurchaseOrders[Status] <> "Cancelled" && PurchaseOrders[PODate] <= _MaxDate
+			    ),
+			    VAR _Owed = PurchaseOrders[POTotal]
+			    VAR _PID = PurchaseOrders[POID]
+			    VAR _Paid = CALCULATE(SUM(PaymentsMade[Amount]), REMOVEFILTERS(), PaymentsMade[POID] = _PID, PaymentsMade[PaymentDate] <= _MaxDate)
+			    VAR _DaysOut = DATEDIFF(PurchaseOrders[PODate], _MaxDate, DAY)
+			    RETURN IF(_Owed > _Paid && _DaysOut > 30 && _DaysOut <= 60, _Owed - _Paid, 0)
+			)
+		formatString: $#,##0
+		displayFolder: Accounts Payable
+		lineageTag: 7c99738e-6ff4-4603-981d-7005adc38bfe
+
+	measure 'AP 61-90 Days' =
+			VAR _MaxDate = MAX(DateTable[Date])
+			RETURN SUMX(
+			    FILTER(
+			        ALL(PurchaseOrders),
+			        PurchaseOrders[Status] <> "Cancelled" && PurchaseOrders[PODate] <= _MaxDate
+			    ),
+			    VAR _Owed = PurchaseOrders[POTotal]
+			    VAR _PID = PurchaseOrders[POID]
+			    VAR _Paid = CALCULATE(SUM(PaymentsMade[Amount]), REMOVEFILTERS(), PaymentsMade[POID] = _PID, PaymentsMade[PaymentDate] <= _MaxDate)
+			    VAR _DaysOut = DATEDIFF(PurchaseOrders[PODate], _MaxDate, DAY)
+			    RETURN IF(_Owed > _Paid && _DaysOut > 60 && _DaysOut <= 90, _Owed - _Paid, 0)
+			)
+		formatString: $#,##0
+		displayFolder: Accounts Payable
+		lineageTag: 23507ef0-e995-4411-aba6-bbe13a772996
+
+	measure 'AP 90+ Days' =
+			VAR _MaxDate = MAX(DateTable[Date])
+			RETURN SUMX(
+			    FILTER(
+			        ALL(PurchaseOrders),
+			        PurchaseOrders[Status] <> "Cancelled" && PurchaseOrders[PODate] <= _MaxDate
+			    ),
+			    VAR _Owed = PurchaseOrders[POTotal]
+			    VAR _PID = PurchaseOrders[POID]
+			    VAR _Paid = CALCULATE(SUM(PaymentsMade[Amount]), REMOVEFILTERS(), PaymentsMade[POID] = _PID, PaymentsMade[PaymentDate] <= _MaxDate)
+			    VAR _DaysOut = DATEDIFF(PurchaseOrders[PODate], _MaxDate, DAY)
+			    RETURN IF(_Owed > _Paid && _DaysOut > 90, _Owed - _Paid, 0)
+			)
+		formatString: $#,##0
+		displayFolder: Accounts Payable
+		lineageTag: cd3dbb00-78dc-4393-8745-bce57e6c0912
+
+	/// Rate of early payment discounts captured vs available
+	measure 'Discount Capture Rate' =
+			VAR _DiscountsTaken = CALCULATE(
+			    SUM(PaymentsMade[DiscountTaken]),
+			    USERELATIONSHIP(PaymentsMade[PaymentDate], DateTable[Date])
+			)
+			VAR _EarlyPayVendors = CALCULATETABLE(
+			    VALUES(Vendors[VendorID]),
+			    Vendors[EarlyPayDiscount] > 0
+			)
+			VAR _EligiblePOTotal = CALCULATE(
+			    SUM(PurchaseOrders[POTotal]),
+			    PurchaseOrders[Status] <> "Cancelled",
+			    TREATAS(_EarlyPayVendors, PurchaseOrders[VendorID]),
+			    USERELATIONSHIP(PurchaseOrders[PODate], DateTable[Date])
+			)
+			VAR _PotentialDiscount = _EligiblePOTotal * 0.02
+			RETURN DIVIDE(_DiscountsTaken, _PotentialDiscount)
+		formatString: 0%
+		displayFolder: Accounts Payable
+		lineageTag: 705f2979-f06f-449a-be19-929b0efa49c7
+
+	/// Revenue formatted for executive cards
+	measure 'KPI Revenue' = [Total Revenue]
+		formatString: $#,##0,,"M"
+		displayFolder: KPI
+		lineageTag: d1fdb425-e984-4369-88d4-b4ae8bce6403
+
+	measure 'KPI Margin' = [Gross Margin %]
+		formatString: 0.0%
+		displayFolder: KPI
+		lineageTag: 34c4d0a3-3ab6-49a0-8cef-f7e1f0c4a403
+
+	measure 'KPI Orders' = [Total Orders]
+		formatString: #,##0
+		displayFolder: KPI
+		lineageTag: 14d38bee-e745-4c37-a72d-fdc6b356aed3
+
+	measure 'KPI Freight %' = [Freight % of Revenue]
+		formatString: 0.0%
+		displayFolder: KPI
+		lineageTag: 203803b1-98a8-4c33-a97f-91e2a62e60a6
+
+	measure 'KPI On-Time %' = [On-Time Rate]
+		formatString: 0.0%
+		displayFolder: KPI
+		lineageTag: 00adc8f4-f8be-4100-9934-3c6dacdda63c
+
+	measure 'Total Purchase Orders' =
+			CALCULATE(
+			    COUNTROWS(PurchaseOrders),
+			    PurchaseOrders[Status] <> "Cancelled",
+			    USERELATIONSHIP(PurchaseOrders[PODate], DateTable[Date])
+			)
+		formatString: #,##0
+		displayFolder: Purchasing
+		lineageTag: 58dd0b21-3788-4b75-ad2a-9e9f69cf3dd8
+
+	measure 'Total PO Value' =
+			CALCULATE(
+			    SUM(PurchaseOrders[POTotal]),
+			    PurchaseOrders[Status] <> "Cancelled",
+			    USERELATIONSHIP(PurchaseOrders[PODate], DateTable[Date])
+			)
+		formatString: $#,##0
+		displayFolder: Purchasing
+		lineageTag: 1287ac7b-90a0-4d3d-b7c2-77fd08fd2343
+
+	measure 'Avg PO Value' = DIVIDE([Total PO Value], [Total Purchase Orders])
+		formatString: $#,##0
+		displayFolder: Purchasing
+		lineageTag: 2b900848-9265-4a40-a101-cbb9d81499ae
+
+	measure 'Total Discounts Taken' =
+			CALCULATE(
+			    SUM(PaymentsMade[DiscountTaken]),
+			    USERELATIONSHIP(PaymentsMade[PaymentDate], DateTable[Date])
+			)
+		formatString: $#,##0
+		displayFolder: Accounts Payable
+		lineageTag: 441fe8aa-0712-47c3-ad90-7af819210292
+
+	column MeasuresTable
+		lineageTag: 4761211c-2f08-4da1-bce1-6cf601fe629b
+		isNameInferred
+		sourceColumn: [MeasuresTable]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("MeasuresTable", BLANK())
+

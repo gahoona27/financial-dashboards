@@ -1,0 +1,161 @@
+ProductID,ProductName,Category,UnitCost,UnitPrice,Weight,IsActive
+SKU-EL-001,20A Circuit Breaker,Electrical Supplies,12.04,18.42,1.1,True
+SKU-EL-002,15A GFCI Outlet,Electrical Supplies,18.32,27.33,3.4,True
+SKU-EL-003,12/2 Romex Wire 250ft,Electrical Supplies,18.61,26.55,3.9,True
+SKU-EL-004,14/2 Romex Wire 250ft,Electrical Supplies,11.93,16.8,1.2,True
+SKU-EL-005,10/3 Wire 100ft,Electrical Supplies,19.9,28.83,1.5,True
+SKU-EL-006,200A Main Panel,Electrical Supplies,28.4,41.35,4.0,True
+SKU-EL-007,100A Sub Panel,Electrical Supplies,26.97,36.99,3.5,True
+SKU-EL-008,3/4in EMT Conduit 10ft,Electrical Supplies,29.32,44.5,3.6,True
+SKU-EL-009,1in EMT Conduit 10ft,Electrical Supplies,16.12,22.21,5.9,True
+SKU-EL-010,Weatherproof Junction Box,Electrical Supplies,14.28,22.06,3.6,True
+SKU-EL-011,Single Gang Box,Electrical Supplies,15.65,21.32,1.8,True
+SKU-EL-012,Double Gang Box,Electrical Supplies,31.38,43.92,4.2,True
+SKU-EL-013,Wire Nuts Assorted 100pk,Electrical Supplies,23.38,31.91,4.3,True
+SKU-EL-014,20A Toggle Switch,Electrical Supplies,22.85,33.41,1.7,True
+SKU-EL-015,3-Way Switch,Electrical Supplies,23.61,36.22,2.6,True
+SKU-EL-016,Dimmer Switch LED,Electrical Supplies,30.62,41.5,5.5,True
+SKU-EL-017,Outlet Tester Pro,Electrical Supplies,10.9,16.84,5.0,True
+SKU-EL-018,Wire Stripper Set,Electrical Supplies,15.19,21.07,3.9,True
+SKU-EL-019,30A Disconnect Switch,Electrical Supplies,23.46,31.75,5.6,True
+SKU-EL-020,Cable Clamp 3/4in,Electrical Supplies,21.77,32.12,2.4,True
+SKU-EL-021,Panel Cover Plate,Electrical Supplies,14.73,22.28,3.0,True
+SKU-EL-022,Grounding Rod 8ft,Electrical Supplies,19.61,29.13,1.6,True
+SKU-EL-023,Wire Staples 100pk,Electrical Supplies,18.73,26.93,2.6,True
+SKU-EL-024,Electrical Tape 10pk,Electrical Supplies,12.36,18.85,2.5,True
+SKU-EL-025,20A AFCI Breaker,Electrical Supplies,32.12,45.4,2.9,True
+SKU-EL-026,PVC Conduit Body,Electrical Supplies,26.8,38.81,1.3,True
+SKU-EL-027,50A Range Outlet,Electrical Supplies,14.66,20.09,3.2,True
+SKU-EL-028,Wire Pull Lubricant 1gal,Electrical Supplies,12.3,16.69,5.9,True
+SKU-EL-029,Conduit Bender 3/4in,Electrical Supplies,29.22,41.73,6.0,True
+SKU-EL-030,THHN Wire 500ft,Electrical Supplies,30.11,45.58,5.9,True
+SKU-PL-001,1/2in Copper Pipe 10ft,Plumbing Materials,31.62,42.67,3.9,True
+SKU-PL-002,3/4in Copper Pipe 10ft,Plumbing Materials,39.48,55.35,13.4,True
+SKU-PL-003,1/2in PEX Tubing 100ft,Plumbing Materials,25.22,33.58,7.0,True
+SKU-PL-004,3/4in PEX Tubing 100ft,Plumbing Materials,24.08,32.72,9.5,True
+SKU-PL-005,2in PVC Pipe 10ft,Plumbing Materials,12.39,16.93,9.7,True
+SKU-PL-006,4in PVC Pipe 10ft,Plumbing Materials,35.11,50.68,5.6,True
+SKU-PL-007,Ball Valve 3/4in,Plumbing Materials,11.23,14.99,3.6,True
+SKU-PL-008,Gate Valve 1/2in,Plumbing Materials,18.56,25.66,7.1,True
+SKU-PL-009,SharkBite Coupling 1/2in,Plumbing Materials,12.29,16.28,9.2,True
+SKU-PL-010,PEX Crimp Ring 100pk,Plumbing Materials,21.37,29.23,6.9,True
+SKU-PL-011,P-Trap 1-1/2in,Plumbing Materials,23.88,33.87,12.7,True
+SKU-PL-012,Wax Ring Toilet Seal,Plumbing Materials,28.82,41.24,3.5,True
+SKU-PL-013,Pipe Thread Tape 10pk,Plumbing Materials,13.77,19.05,14.8,True
+SKU-PL-014,Copper Fitting Kit,Plumbing Materials,26.95,37.25,3.7,True
+SKU-PL-015,Supply Line 16in,Plumbing Materials,28.23,39.22,2.3,True
+SKU-PL-016,Pipe Cutter 1/2-1in,Plumbing Materials,12.11,17.59,12.4,True
+SKU-PL-017,PVC Cement 16oz,Plumbing Materials,25.85,34.69,13.6,True
+SKU-PL-018,Pipe Dope 8oz,Plumbing Materials,15.0,22.49,6.0,True
+SKU-PL-019,Water Heater Connector Kit,Plumbing Materials,22.24,31.85,12.9,True
+SKU-PL-020,Expansion Tank 2gal,Plumbing Materials,27.98,39.45,8.5,True
+SKU-PL-021,Hose Bib Frost-Free,Plumbing Materials,25.01,35.54,8.1,True
+SKU-PL-022,Pipe Insulation 3/4in 6ft,Plumbing Materials,11.48,15.79,3.2,True
+SKU-PL-023,Sump Pump 1/3HP,Plumbing Materials,22.91,31.42,13.7,True
+SKU-PL-024,Drain Snake 25ft,Plumbing Materials,35.94,51.56,9.7,True
+SKU-PL-025,ABS Pipe 3in 10ft,Plumbing Materials,18.59,26.77,14.6,True
+SKU-PL-026,Closet Flange PVC,Plumbing Materials,27.54,37.36,2.5,True
+SKU-PL-027,Dielectric Union 3/4in,Plumbing Materials,24.74,34.96,11.3,True
+SKU-PL-028,Pressure Relief Valve,Plumbing Materials,33.15,45.92,12.6,True
+SKU-HV-001,5-Ton Condenser Unit,HVAC Components,69.26,97.17,22.1,True
+SKU-HV-002,3-Ton Condenser Unit,HVAC Components,63.58,87.59,14.7,True
+SKU-HV-003,Air Handler 3-Ton,HVAC Components,88.13,117.57,16.8,True
+SKU-HV-004,Variable Speed Blower Motor,HVAC Components,110.07,152.27,26.0,True
+SKU-HV-005,Compressor Scroll 5-Ton,HVAC Components,122.88,175.69,17.3,True
+SKU-HV-006,Evaporator Coil 3-Ton,HVAC Components,104.48,155.9,16.2,True
+SKU-HV-007,TXV Expansion Valve,HVAC Components,84.14,124.78,15.7,True
+SKU-HV-008,Programmable Thermostat,HVAC Components,101.41,141.76,21.4,True
+SKU-HV-009,Smart Thermostat WiFi,HVAC Components,138.38,197.14,24.8,True
+SKU-HV-010,Return Air Grille 20x20,HVAC Components,71.71,99.38,28.9,True
+SKU-HV-011,Supply Register 12x6,HVAC Components,73.33,99.07,28.5,True
+SKU-HV-012,Flex Duct 6in 25ft,HVAC Components,151.04,217.99,22.2,True
+SKU-HV-013,Rigid Duct 8in 5ft,HVAC Components,118.77,164.71,16.3,True
+SKU-HV-014,R-410A Refrigerant 25lb,HVAC Components,104.43,154.36,22.7,True
+SKU-HV-015,R-22 Refrigerant 30lb,HVAC Components,74.3,104.26,17.9,True
+SKU-HV-016,Filter Drier 3/8in,HVAC Components,141.48,193.66,12.7,True
+SKU-HV-017,Copper Line Set 25ft,HVAC Components,127.92,169.35,4.7,True
+SKU-HV-018,Duct Tape Commercial Grade,HVAC Components,148.06,194.28,28.0,True
+SKU-HV-019,HVAC Contactor 40A,HVAC Components,114.98,165.38,9.2,True
+SKU-HV-020,Capacitor Run 45/5 MFD,HVAC Components,133.99,180.36,18.4,True
+SKU-HV-021,Mini Split 12K BTU,HVAC Components,72.51,95.52,23.2,True
+SKU-HV-022,Condensate Pump,HVAC Components,68.94,90.13,27.5,True
+SKU-HV-023,UV Air Purifier,HVAC Components,67.44,90.32,6.2,True
+SKU-HV-024,Duct Sealant Mastic 1gal,HVAC Components,79.0,109.3,21.6,True
+SKU-SF-001,Hard Hat Type II,Safety Equipment,10.18,16.02,3.7,True
+SKU-SF-002,Safety Glasses Clear,Safety Equipment,10.58,15.87,3.4,True
+SKU-SF-003,Safety Glasses Tinted,Safety Equipment,16.78,25.16,2.9,True
+SKU-SF-004,High-Vis Vest Class 2,Safety Equipment,13.1,18.62,0.6,True
+SKU-SF-005,High-Vis Vest Class 3,Safety Equipment,22.49,33.73,1.2,True
+SKU-SF-006,Leather Work Gloves,Safety Equipment,21.9,33.85,0.6,True
+SKU-SF-007,Nitrile Gloves 100pk,Safety Equipment,25.47,36.9,3.2,True
+SKU-SF-008,Ear Plugs 200pk,Safety Equipment,25.71,35.3,3.2,True
+SKU-SF-009,Earmuffs NRR 25,Safety Equipment,22.87,32.06,2.9,True
+SKU-SF-010,Dust Mask N95 20pk,Safety Equipment,24.51,34.86,0.6,True
+SKU-SF-011,Half-Face Respirator,Safety Equipment,13.32,19.83,3.5,True
+SKU-SF-012,Full-Face Respirator,Safety Equipment,14.03,20.44,2.6,True
+SKU-SF-013,Safety Harness 3-Ring,Safety Equipment,17.72,27.56,0.9,True
+SKU-SF-014,Lanyard 6ft Shock,Safety Equipment,17.33,24.59,3.1,True
+SKU-SF-015,Self-Retracting Lifeline,Safety Equipment,13.95,21.17,2.6,True
+SKU-SF-016,First Aid Kit 50-Person,Safety Equipment,21.51,29.44,1.6,True
+SKU-SF-017,Fire Extinguisher 5lb,Safety Equipment,13.25,19.94,1.1,True
+SKU-SF-018,Safety Cone 28in,Safety Equipment,19.41,29.05,1.8,True
+SKU-SF-019,Caution Tape 1000ft,Safety Equipment,15.84,22.65,1.8,True
+SKU-SF-020,Lockout Tagout Kit,Safety Equipment,9.36,14.77,2.0,True
+SKU-SF-021,Safety Sign Pack,Safety Equipment,25.75,35.21,1.7,True
+SKU-SF-022,Face Shield Clear,Safety Equipment,16.21,22.98,1.5,True
+SKU-SF-023,Knee Pads Professional,Safety Equipment,18.86,27.95,1.3,True
+SKU-SF-024,Steel Toe Insoles,Safety Equipment,14.51,20.48,2.7,True
+SKU-SF-025,Emergency Eye Wash Station,Safety Equipment,16.58,23.16,2.7,True
+SKU-SF-026,Arc Flash Face Shield,Safety Equipment,25.5,39.64,3.0,True
+SKU-FH-001,Hex Bolt 1/2x3 100pk,Fasteners & Hardware,11.18,17.12,7.1,True
+SKU-FH-002,Hex Bolt 3/8x2 100pk,Fasteners & Hardware,7.82,11.25,7.2,True
+SKU-FH-003,Lag Bolt 3/8x4 50pk,Fasteners & Hardware,8.97,13.36,7.4,True
+SKU-FH-004,Carriage Bolt 3/8x3 50pk,Fasteners & Hardware,7.89,12.2,6.9,True
+SKU-FH-005,Machine Screw 1/4-20 100pk,Fasteners & Hardware,11.88,18.66,6.3,True
+SKU-FH-006,Self-Tapping Screw 100pk,Fasteners & Hardware,11.92,18.37,4.8,True
+SKU-FH-007,Drywall Screw No6 1lb,Fasteners & Hardware,12.19,18.35,4.4,True
+SKU-FH-008,Concrete Anchor 3/8 50pk,Fasteners & Hardware,7.76,12.41,1.6,True
+SKU-FH-009,Toggle Bolt 1/4 25pk,Fasteners & Hardware,12.62,20.14,2.2,True
+SKU-FH-010,Flat Washer 3/8 100pk,Fasteners & Hardware,9.58,13.68,6.5,True
+SKU-FH-011,Lock Washer 3/8 100pk,Fasteners & Hardware,8.6,13.25,5.6,True
+SKU-FH-012,Hex Nut 3/8-16 100pk,Fasteners & Hardware,9.08,14.48,3.8,True
+SKU-FH-013,Nylon Lock Nut 100pk,Fasteners & Hardware,4.58,6.51,3.6,True
+SKU-FH-014,Threaded Rod 3/8 36in,Fasteners & Hardware,9.86,14.91,5.3,True
+SKU-FH-015,All-Thread 1/2 36in,Fasteners & Hardware,7.2,10.07,2.6,True
+SKU-FH-016,Beam Clamp 3/8,Fasteners & Hardware,4.03,5.8,1.4,True
+SKU-FH-017,Unistrut Channel 10ft,Fasteners & Hardware,8.41,13.0,4.5,True
+SKU-FH-018,Unistrut Fitting Pack,Fasteners & Hardware,4.63,7.38,7.4,True
+SKU-FH-019,Spring Nut 3/8 25pk,Fasteners & Hardware,8.91,12.95,2.1,True
+SKU-FH-020,Hanger Bolt 3/8x4 25pk,Fasteners & Hardware,5.41,8.29,5.7,True
+SKU-FH-021,Anchor Bolt J-Type 50pk,Fasteners & Hardware,14.02,20.63,6.8,True
+SKU-FH-022,Stainless Bolt Assortment,Fasteners & Hardware,8.66,13.85,3.4,True
+SKU-FH-023,Rivet Kit 1/8 500pk,Fasteners & Hardware,4.83,7.78,6.7,True
+SKU-FH-024,Cable Tie 12in 100pk,Fasteners & Hardware,5.38,8.53,1.7,True
+SKU-FH-025,Cable Tie 8in 1000pk,Fasteners & Hardware,14.33,21.15,1.7,True
+SKU-FH-026,Pipe Strap 3/4 100pk,Fasteners & Hardware,14.18,22.38,5.9,True
+SKU-FH-027,Clevis Hanger 1in 25pk,Fasteners & Hardware,14.18,21.14,5.6,True
+SKU-FH-028,Turnbuckle 3/8,Fasteners & Hardware,8.41,12.38,2.4,True
+SKU-FH-029,Eye Bolt 3/8x4 25pk,Fasteners & Hardware,8.79,12.53,2.1,True
+SKU-FH-030,U-Bolt 2in 25pk,Fasteners & Hardware,13.1,20.45,1.1,True
+SKU-LT-001,LED Troffer 2x4 40W,Lighting,47.54,66.26,9.4,True
+SKU-LT-002,LED Troffer 2x2 30W,Lighting,57.95,76.76,1.8,True
+SKU-LT-003,LED High Bay 200W,Lighting,44.52,60.62,7.1,True
+SKU-LT-004,LED Flood Light 150W,Lighting,57.19,75.8,1.6,True
+SKU-LT-005,LED Wall Pack 80W,Lighting,37.47,51.68,7.8,True
+SKU-LT-006,LED Retrofit Kit 4in,Lighting,52.81,69.03,9.9,True
+SKU-LT-007,LED Retrofit Kit 6in,Lighting,28.15,40.95,6.3,True
+SKU-LT-008,T8 LED Tube 4ft 4pk,Lighting,43.78,62.39,8.4,True
+SKU-LT-009,Emergency Light Combo,Lighting,28.28,40.9,9.9,True
+SKU-LT-010,Exit Sign LED Red,Lighting,41.22,55.88,3.6,True
+SKU-LT-011,Parking Lot Light 300W,Lighting,42.83,59.5,7.7,True
+SKU-LT-012,LED Strip 16ft Roll,Lighting,25.47,35.82,6.1,True
+SKU-LT-013,Motion Sensor Switch,Lighting,19.63,26.36,6.9,True
+SKU-LT-014,Photocell Sensor,Lighting,34.84,47.95,7.3,True
+SKU-LT-015,Ballast T8 4-Lamp,Lighting,36.08,48.17,2.8,True
+SKU-LT-016,Track Light Head LED,Lighting,41.98,55.61,3.2,True
+SKU-LT-017,Under Cabinet LED 24in,Lighting,56.52,73.92,5.3,True
+SKU-LT-018,Vapor Tight LED 4ft,Lighting,20.12,27.27,4.9,True
+SKU-LT-019,LED Corn Bulb 54W,Lighting,41.61,56.22,3.4,True
+SKU-LT-020,Dimming Driver 0-10V,Lighting,32.53,42.19,5.2,True
+SKU-LT-021,Occupancy Sensor,Lighting,34.38,47.39,8.5,True
+SKU-LT-022,LED Panel Light 1x4,Lighting,19.84,26.76,6.5,True

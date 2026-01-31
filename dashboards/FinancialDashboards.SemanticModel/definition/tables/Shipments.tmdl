@@ -1,0 +1,111 @@
+/// Shipment records. One per non-cancelled sales order (~33,800 total). Tracks carrier, ship/delivery/promised dates, freight cost, weight, and destination state. Use DeliveryDate vs PromisedDate to calculate on-time performance. Key column: ShipmentID.
+table Shipments
+	lineageTag: 623e8706-ce51-4ddc-bb06-8d479c35dd7c
+
+	column ShipmentID
+		dataType: string
+		lineageTag: 6c6716bb-0ea8-4ab7-aec4-09a6182e836e
+		summarizeBy: none
+		sourceColumn: ShipmentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderID
+		dataType: string
+		lineageTag: 7f2b01d4-e87f-4b33-934f-4b4060ee96b9
+		summarizeBy: none
+		sourceColumn: OrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CarrierID
+		dataType: string
+		lineageTag: a6ecf97a-d4c6-4216-9fa0-a20513fbbf7c
+		summarizeBy: none
+		sourceColumn: CarrierID
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseID
+		dataType: string
+		lineageTag: 30847076-ed3d-459e-95ca-ac2ffb255e82
+		summarizeBy: none
+		sourceColumn: WarehouseID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShipDate
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: dad797d7-2453-48c1-8d24-4a0b417573ac
+		summarizeBy: none
+		sourceColumn: ShipDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryDate
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: e2256db8-4460-4cd2-a818-d709c14ee825
+		summarizeBy: none
+		sourceColumn: DeliveryDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromisedDate
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: a50086af-8a13-4219-92e6-c5d5979d0898
+		summarizeBy: none
+		sourceColumn: PromisedDate
+
+		variation Variation
+			isDefault
+			relationship: 80742a04-310f-41b7-9e23-658780c77ad5
+			defaultHierarchy: LocalDateTable_bc9e1d23-a9df-49e7-ae6f-4122d277f540.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column FreightCost
+		dataType: double
+		formatString: $#,##0.00
+		lineageTag: c9041e46-e575-4564-8f30-f771735bad20
+		summarizeBy: sum
+		sourceColumn: FreightCost
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalWeight
+		dataType: double
+		lineageTag: 2e77c8ce-8897-48b1-b01f-1a62567542d2
+		summarizeBy: sum
+		sourceColumn: TotalWeight
+
+		annotation SummarizationSetBy = Automatic
+
+	column DestinationState
+		dataType: string
+		lineageTag: 8a4f8f4a-dcc3-425d-bbef-bd778838b775
+		summarizeBy: none
+		sourceColumn: DestinationState
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Shipments = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Projects\financial-dashboards\data\Shipments.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"ShipDate", type date}, {"DeliveryDate", type date}, {"PromisedDate", type date}, {"FreightCost", type number}, {"TotalWeight", type number}})
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+

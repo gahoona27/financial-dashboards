@@ -1,0 +1,97 @@
+/// Date dimension covering Jan 2023 - Dec 2025. Use for all time intelligence (YoY, MTD, QTD). Active relationship to SalesOrders.OrderDate. Use USERELATIONSHIP() to activate inactive relationships to other date columns (ShipDate, PaymentDate, PODate, etc.).
+table DateTable
+	lineageTag: 9a851ece-d77c-4885-a568-d462c05129b2
+
+	column Date
+		lineageTag: 218d280b-c9e3-4729-bb6f-59ecec7322ab
+		isNameInferred
+		sourceColumn: [Date]
+
+	column Year
+		lineageTag: e8489198-cd17-4d27-bee0-2cbdaa41a916
+		isNameInferred
+		sourceColumn: [Year]
+
+	column QuarterNumber
+		lineageTag: 28b6aa88-4c38-4a23-8bfa-0ce681006286
+		isNameInferred
+		sourceColumn: [QuarterNumber]
+
+	column YearQuarterNumber
+		lineageTag: 70615dd0-33de-4cf8-8e8a-d9f53f537eaf
+		isNameInferred
+		sourceColumn: [YearQuarterNumber]
+
+	column YearQuarter
+		lineageTag: 06698c93-bfd1-403a-b28c-43194aeb8ca4
+		isNameInferred
+		sourceColumn: [YearQuarter]
+
+	column MonthNumber
+		lineageTag: f26702c0-d04d-4351-8a70-4049680338de
+		isNameInferred
+		sourceColumn: [MonthNumber]
+
+	column YearMonthNumber
+		lineageTag: de39b5c4-a3ee-4e7e-99d2-348f4769c0f8
+		isNameInferred
+		sourceColumn: [YearMonthNumber]
+
+	column YearMonth
+		lineageTag: 4e23757b-f4bd-46ab-8386-b15fab329129
+		isNameInferred
+		sourceColumn: [YearMonth]
+
+	column MonthName
+		lineageTag: 44f4e891-d477-440b-82c3-001a5b8c7853
+		isNameInferred
+		sourceColumn: [MonthName]
+		sortByColumn: MonthNumber
+
+	column MonthShort
+		lineageTag: 9b1fd911-e6dd-4841-92fe-ad8daeab903c
+		isNameInferred
+		sourceColumn: [MonthShort]
+		sortByColumn: MonthNumber
+
+	column DayOfWeek
+		lineageTag: 08360bac-6c69-4e2f-a943-3acb087e427a
+		isNameInferred
+		sourceColumn: [DayOfWeek]
+
+	column DayName
+		lineageTag: 029f24fe-1eff-4509-aafd-81dd11372c4c
+		isNameInferred
+		sourceColumn: [DayName]
+		sortByColumn: DayOfWeek
+
+	column IsWeekend
+		lineageTag: f95746f0-8bbb-48c4-943c-ba5aad4ab5e1
+		isNameInferred
+		sourceColumn: [IsWeekend]
+
+	column WeekNumber
+		lineageTag: 6140403c-65d1-4419-b9ac-da39f7d66d28
+		isNameInferred
+		sourceColumn: [WeekNumber]
+
+	partition DateTable = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+				    CALENDAR(DATE(2023,1,1), DATE(2025,12,31)),
+				    "Year", YEAR([Date]),
+				    "QuarterNumber", QUARTER([Date]),
+				    "YearQuarterNumber", YEAR([Date]) * 10 + QUARTER([Date]),
+				    "YearQuarter", FORMAT([Date], "YYYY") & "-Q" & FORMAT(QUARTER([Date]), "0"),
+				    "MonthNumber", MONTH([Date]),
+				    "YearMonthNumber", YEAR([Date]) * 100 + MONTH([Date]),
+				    "YearMonth", FORMAT([Date], "YYYY-MM"),
+				    "MonthName", FORMAT([Date], "MMMM"),
+				    "MonthShort", FORMAT([Date], "MMM"),
+				    "DayOfWeek", WEEKDAY([Date], 2),
+				    "DayName", FORMAT([Date], "dddd"),
+				    "IsWeekend", IF(WEEKDAY([Date], 2) > 5, TRUE(), FALSE()),
+				    "WeekNumber", WEEKNUM([Date], 2)
+				)
+

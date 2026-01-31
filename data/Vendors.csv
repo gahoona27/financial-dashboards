@@ -1,0 +1,46 @@
+VendorID,VendorName,Tier,PaymentTermsDays,LeadTimeDays,EarlyPayDiscount,EarlyPayDays
+V-001,Eaton Corporation,Strategic,45,14,0.0,0
+V-002,Hubbell Incorporated,Strategic,45,13,0.0,0
+V-003,Daikin Industries,Strategic,45,8,0.0,0
+V-004,Carrier Global,Strategic,45,11,0.0,0
+V-005,Trane Technologies,Strategic,45,11,0.0,0
+V-006,Johnson Controls,Strategic,45,14,0.0,0
+V-007,Schneider Electric,Strategic,45,10,0.0,0
+V-008,Emerson Electric,Strategic,45,11,0.0,0
+V-009,Honeywell Building Solutions,Preferred,30,10,0.02,10
+V-010,3M Safety Division,Preferred,30,8,0.02,10
+V-011,Parker Hannifin,Preferred,30,6,0.02,10
+V-012,Watts Water Technologies,Preferred,30,5,0.0,0
+V-013,Charlotte Pipe,Preferred,30,6,0.0,0
+V-014,Mueller Water Products,Preferred,30,5,0.0,0
+V-015,ABB Electrification,Preferred,30,8,0.0,0
+V-016,Legrand North America,Preferred,30,6,0.0,0
+V-017,Acuity Brands,Preferred,30,10,0.0,0
+V-018,Signify Americas,Preferred,30,8,0.0,0
+V-019,Cooper Lighting Solutions,Preferred,30,5,0.0,0
+V-020,RAB Lighting,Preferred,30,10,0.0,0
+V-021,Milwaukee Tool Industrial,Preferred,30,7,0.0,0
+V-022,Hilti Corporation,Preferred,30,10,0.0,0
+V-023,Simpson Strong-Tie,Preferred,30,7,0.0,0
+V-024,ITW Commercial Construction,Standard,30,3,0.0,0
+V-025,Stanley Engineered Fastening,Standard,30,7,0.0,0
+V-026,Fastenal Supply,Standard,30,7,0.0,0
+V-027,MSC Industrial Supply,Standard,30,5,0.0,0
+V-028,Grainger Direct,Standard,30,5,0.0,0
+V-029,Rexel USA,Standard,30,4,0.0,0
+V-030,WESCO International,Standard,30,4,0.0,0
+V-031,Anixter International,Standard,30,5,0.0,0
+V-032,HD Supply Industrial,Standard,30,7,0.0,0
+V-033,Ferguson Enterprises,Standard,30,4,0.0,0
+V-034,Graybar Electric,Standard,30,3,0.0,0
+V-035,McNaughton-McKay,Standard,30,4,0.0,0
+V-036,Turtle and Hughes,Standard,30,4,0.0,0
+V-037,Border States Electric,Standard,30,4,0.0,0
+V-038,Crescent Electric Supply,Standard,30,6,0.0,0
+V-039,Elliott Electric Supply,Standard,30,3,0.0,0
+V-040,Rexnord Corporation,Standard,30,5,0.0,0
+V-041,Pentair Water Solutions,Standard,30,7,0.0,0
+V-042,Rheem Manufacturing,Standard,30,7,0.0,0
+V-043,Noritz America,Standard,30,5,0.0,0
+V-044,Navien Inc,Standard,30,6,0.0,0
+V-045,Bradford White,Standard,30,7,0.0,0

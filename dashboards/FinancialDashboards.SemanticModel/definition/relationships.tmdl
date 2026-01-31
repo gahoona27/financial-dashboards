@@ -1,0 +1,110 @@
+relationship SalesOrders_CustomerID_Customers_CustomerID
+	fromColumn: SalesOrders.CustomerID
+	toColumn: Customers.CustomerID
+
+relationship SalesOrderLines_OrderID_SalesOrders_OrderID
+	fromColumn: SalesOrderLines.OrderID
+	toColumn: SalesOrders.OrderID
+
+relationship SalesOrderLines_ProductID_Products_ProductID
+	fromColumn: SalesOrderLines.ProductID
+	toColumn: Products.ProductID
+
+relationship Shipments_OrderID_SalesOrders_OrderID
+	fromColumn: Shipments.OrderID
+	toColumn: SalesOrders.OrderID
+
+relationship Shipments_CarrierID_Carriers_CarrierID
+	fromColumn: Shipments.CarrierID
+	toColumn: Carriers.CarrierID
+
+relationship Shipments_WarehouseID_Warehouses_WarehouseID
+	isActive: false
+	fromColumn: Shipments.WarehouseID
+	toColumn: Warehouses.WarehouseID
+
+relationship PaymentsReceived_OrderID_SalesOrders_OrderID
+	fromColumn: PaymentsReceived.OrderID
+	toColumn: SalesOrders.OrderID
+
+relationship PurchaseOrders_VendorID_Vendors_VendorID
+	fromColumn: PurchaseOrders.VendorID
+	toColumn: Vendors.VendorID
+
+relationship PurchaseOrders_WarehouseID_Warehouses_WarehouseID
+	fromColumn: PurchaseOrders.WarehouseID
+	toColumn: Warehouses.WarehouseID
+
+relationship PurchaseOrderLines_POID_PurchaseOrders_POID
+	fromColumn: PurchaseOrderLines.POID
+	toColumn: PurchaseOrders.POID
+
+relationship PurchaseOrderLines_ProductID_Products_ProductID
+	fromColumn: PurchaseOrderLines.ProductID
+	toColumn: Products.ProductID
+
+relationship PaymentsMade_POID_PurchaseOrders_POID
+	fromColumn: PaymentsMade.POID
+	toColumn: PurchaseOrders.POID
+
+relationship InventorySnapshots_ProductID_Products_ProductID
+	fromColumn: InventorySnapshots.ProductID
+	toColumn: Products.ProductID
+
+relationship InventorySnapshots_WarehouseID_Warehouses_WarehouseID
+	fromColumn: InventorySnapshots.WarehouseID
+	toColumn: Warehouses.WarehouseID
+
+relationship SalesOrders_OrderDate_DateTable_Date
+	fromColumn: SalesOrders.OrderDate
+	toColumn: DateTable.Date
+
+relationship PaymentsReceived_CustomerID_Customers_CustomerID
+	isActive: false
+	fromColumn: PaymentsReceived.CustomerID
+	toColumn: Customers.CustomerID
+
+relationship PaymentsMade_VendorID_Vendors_VendorID
+	isActive: false
+	fromColumn: PaymentsMade.VendorID
+	toColumn: Vendors.VendorID
+
+relationship PurchaseOrders_PODate_DateTable_Date
+	isActive: false
+	fromColumn: PurchaseOrders.PODate
+	toColumn: DateTable.Date
+
+relationship Shipments_ShipDate_DateTable_Date
+	isActive: false
+	fromColumn: Shipments.ShipDate
+	toColumn: DateTable.Date
+
+relationship Shipments_DeliveryDate_DateTable_Date
+	isActive: false
+	fromColumn: Shipments.DeliveryDate
+	toColumn: DateTable.Date
+
+relationship PaymentsReceived_PaymentDate_DateTable_Date
+	isActive: false
+	fromColumn: PaymentsReceived.PaymentDate
+	toColumn: DateTable.Date
+
+relationship PaymentsMade_PaymentDate_DateTable_Date
+	isActive: false
+	fromColumn: PaymentsMade.PaymentDate
+	toColumn: DateTable.Date
+
+relationship InventorySnapshots_SnapshotDate_DateTable_Date
+	isActive: false
+	fromColumn: InventorySnapshots.SnapshotDate
+	toColumn: DateTable.Date
+
+relationship 80742a04-310f-41b7-9e23-658780c77ad5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Shipments.PromisedDate
+	toColumn: LocalDateTable_bc9e1d23-a9df-49e7-ae6f-4122d277f540.Date
+
+relationship SalesOrders_WarehouseID_Warehouses_WarehouseID
+	fromColumn: SalesOrders.WarehouseID
+	toColumn: Warehouses.WarehouseID
+

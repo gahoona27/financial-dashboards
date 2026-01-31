@@ -1,0 +1,308 @@
+/* ============================================================
+   Financial Dashboards — Power BI Wireframe Theme
+
+   Design constraints:
+   - Font: Segoe UI (Power BI native)
+   - Colors map 1:1 to a PBI theme.json
+   - Card-based layout (PBI visual containers)
+   - No effects that PBI cannot reproduce
+   ============================================================ */
+
+/* --- CSS Variables (maps to PBI theme.json) --- */
+:root {
+  /* Primary palette */
+  --color-primary:       #1B3A5C;   /* Dark navy — headers, titles */
+  --color-secondary:     #2E86C1;   /* Medium blue — primary data series */
+  --color-accent:        #5DADE2;   /* Light blue — secondary data */
+  --color-teal:          #17A589;   /* Teal — tertiary data */
+
+  /* Semantic colors */
+  --color-positive:      #27AE60;   /* Green — favorable KPIs */
+  --color-negative:      #E74C3C;   /* Red — unfavorable KPIs */
+  --color-warning:       #F39C12;   /* Amber — caution */
+  --color-neutral:       #85929E;   /* Gray — neutral/muted */
+
+  /* Data visualization palette (8 colors, PBI order) */
+  --data-1: #2E86C1;
+  --data-2: #E74C3C;
+  --data-3: #27AE60;
+  --data-4: #F39C12;
+  --data-5: #8E44AD;
+  --data-6: #E67E22;
+  --data-7: #1ABC9C;
+  --data-8: #34495E;
+
+  /* Surfaces */
+  --bg-page:             #F0F2F5;   /* Page canvas */
+  --bg-card:             #FFFFFF;   /* Visual container */
+  --bg-header:           #1B3A5C;   /* Top header bar */
+  --border-card:         #E5E8EC;   /* Card border */
+  --shadow-card:         0 1px 3px rgba(0,0,0,0.08);
+
+  /* Typography */
+  --font-family:         'Segoe UI', -apple-system, sans-serif;
+  --text-primary:        #2C3E50;
+  --text-secondary:      #6C757D;
+  --text-muted:          #ADB5BD;
+  --text-inverse:        #FFFFFF;
+}
+
+/* --- Reset --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Page Container (simulates PBI canvas at 1280x720) --- */
+.dashboard-page {
+  width: 1280px;
+  min-height: 720px;
+  margin: 0 auto;
+  background: var(--bg-page);
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- Header Bar --- */
+.page-header {
+  background: var(--bg-header);
+  color: var(--text-inverse);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+}
+
+.page-header h1 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.page-header .subtitle {
+  font-size: 11px;
+  color: rgba(255,255,255,0.65);
+  font-weight: 400;
+}
+
+/* --- Navigation Tabs --- */
+.page-nav {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--border-card);
+  display: flex;
+  padding: 0 24px;
+  gap: 0;
+}
+
+.page-nav a {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 10px 16px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.page-nav a:hover {
+  color: var(--text-primary);
+}
+
+.page-nav a.active {
+  color: var(--color-secondary);
+  border-bottom-color: var(--color-secondary);
+  font-weight: 600;
+}
+
+/* --- Content Area --- */
+.page-content {
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* --- Slicer Row (filter bar) --- */
+.slicer-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.slicer {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-family: var(--font-family);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: default;
+}
+
+.slicer .slicer-label {
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+
+.slicer .slicer-value {
+  font-weight: 500;
+}
+
+.slicer .slicer-arrow {
+  color: var(--text-muted);
+  font-size: 8px;
+}
+
+/* --- KPI Card Row --- */
+.kpi-row {
+  display: grid;
+  gap: 12px;
+}
+
+.kpi-row.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.kpi-row.cols-5 { grid-template-columns: repeat(5, 1fr); }
+.kpi-row.cols-6 { grid-template-columns: repeat(6, 1fr); }
+
+.kpi-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 6px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kpi-card .kpi-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+}
+
+.kpi-card .kpi-value {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.kpi-card .kpi-trend {
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.kpi-card .kpi-trend.positive { color: var(--color-positive); }
+.kpi-card .kpi-trend.negative { color: var(--color-negative); }
+.kpi-card .kpi-trend.neutral  { color: var(--color-neutral); }
+
+/* --- Chart Cards --- */
+.chart-row {
+  display: grid;
+  gap: 12px;
+}
+
+.chart-row.cols-2 { grid-template-columns: 1fr 1fr; }
+.chart-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.chart-row.split-60-40 { grid-template-columns: 3fr 2fr; }
+.chart-row.split-40-60 { grid-template-columns: 2fr 3fr; }
+.chart-row.full { grid-template-columns: 1fr; }
+
+.chart-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 6px;
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-card .chart-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.chart-card .chart-subtitle {
+  font-size: 10px;
+  color: var(--text-secondary);
+  margin-top: -8px;
+  margin-bottom: 12px;
+}
+
+.chart-card .chart-container {
+  flex: 1;
+  position: relative;
+  min-height: 180px;
+}
+
+.chart-card .chart-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* --- Table Visual --- */
+.table-visual {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.table-visual thead th {
+  background: var(--bg-page);
+  font-weight: 600;
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 2px solid var(--border-card);
+  color: var(--text-secondary);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.table-visual tbody td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border-card);
+  color: var(--text-primary);
+}
+
+.table-visual tbody tr:hover {
+  background: #F8F9FA;
+}
+
+.table-visual .number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.table-visual .positive { color: var(--color-positive); }
+.table-visual .negative { color: var(--color-negative); }
+
+/* --- Utility --- */
+.text-right { text-align: right; }
+.text-center { text-align: center; }
+.font-mono { font-variant-numeric: tabular-nums; }

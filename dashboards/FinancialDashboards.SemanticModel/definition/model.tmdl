@@ -1,0 +1,34 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+annotation PBI_QueryOrder = ["Customers","Vendors","Products","Warehouses","Carriers","SalesOrders","SalesOrderLines","PurchaseOrders","PurchaseOrderLines","Shipments","PaymentsReceived","PaymentsMade","InventorySnapshots"]
+
+ref table DateTable
+ref table _Measures
+ref table Customers
+ref table Vendors
+ref table Products
+ref table Warehouses
+ref table Carriers
+ref table SalesOrders
+ref table SalesOrderLines
+ref table PurchaseOrders
+ref table PurchaseOrderLines
+ref table Shipments
+ref table PaymentsReceived
+ref table PaymentsMade
+ref table InventorySnapshots
+ref table DateTableTemplate_4e69e305-3c49-4db3-8de6-e106f9c08153
+ref table LocalDateTable_bc9e1d23-a9df-49e7-ae6f-4122d277f540
+
+ref cultureInfo en-US
+

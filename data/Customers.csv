@@ -1,0 +1,281 @@
+CustomerID,CustomerName,Segment,City,State,Country,PaymentTermsDays,CreditLimit
+C-001,Drake Co,Small Accounts,Odessa,TX,US,15,10000.0
+C-002,Northstar Services,Small Accounts,Arlington,TX,US,15,13000.0
+C-003,Jade Maintenance Associates,Government/Institutional,Fayetteville,AR,US,60,451000.0
+C-004,Pacific LLC,Small Accounts,Tulsa,OK,US,15,14000.0
+C-005,Horizon Enterprises,Small Accounts,Carrollton,TX,US,15,8000.0
+C-006,Granite Technical LLC,Facilities Management,Lubbock,TX,US,30,93000.0
+C-007,Benchmark Facility Associates,Retail/Hardware Stores,Edmond,OK,US,45,193000.0
+C-008,Diamond Corp,Small Accounts,Arlington,TX,US,15,3000.0
+C-009,Cypress Builders LLC,Specialty Contractors,Norman,OK,US,30,116000.0
+C-010,Pinnacle Trade Inc,Retail/Hardware Stores,Plano,TX,US,45,45000.0
+C-011,Gulf Coast General Solutions,Government/Institutional,Fort Worth,TX,US,60,477000.0
+C-012,Highland Electric Inc,General Contractors,Lake Charles,LA,US,30,217000.0
+C-013,Knox Structural Company,General Contractors,Plano,TX,US,30,109000.0
+C-014,Orion General Partners,Retail/Hardware Stores,Fayetteville,AR,US,45,75000.0
+C-015,Brazos Services,Small Accounts,New Orleans,LA,US,15,12000.0
+C-016,Brazos Contracting Solutions,Specialty Contractors,Lake Charles,LA,US,30,41000.0
+C-017,Sentinel Supply,Small Accounts,Austin,TX,US,15,11000.0
+C-018,Lakeside Pro Corp,Specialty Contractors,Lafayette,LA,US,30,87000.0
+C-019,Alliance Facility Corp,General Contractors,Abilene,TX,US,30,163000.0
+C-020,Ridge Site Corp,General Contractors,Richardson,TX,US,30,146000.0
+C-021,Infinity LLC,Small Accounts,Houston,TX,US,15,3000.0
+C-022,Gulf Coast Engineering Enterprises,Specialty Contractors,Las Cruces,NM,US,30,61000.0
+C-023,Eagle Trade Solutions,Specialty Contractors,New Orleans,LA,US,30,88000.0
+C-024,Atlas Industrial Partners,Facilities Management,Lafayette,LA,US,30,37000.0
+C-025,Crossroads Pro Associates,Specialty Contractors,Lafayette,LA,US,30,80000.0
+C-026,Trinity Partners,Small Accounts,Huntsville,AL,US,15,9000.0
+C-027,Quail Construction LLC,Specialty Contractors,Baton Rouge,LA,US,30,133000.0
+C-028,Infinity Construction Associates,Government/Institutional,Hattiesburg,MS,US,60,214000.0
+C-029,Heritage Services,Small Accounts,Frisco,TX,US,15,3000.0
+C-030,Premier Renovations Group,Facilities Management,Baton Rouge,LA,US,30,21000.0
+C-031,Noble Renovations Co,Specialty Contractors,Jonesboro,AR,US,30,148000.0
+C-032,Keller LLC,Small Accounts,Fayetteville,AR,US,15,7000.0
+C-033,Redstone Builders LLC,Specialty Contractors,Shreveport,LA,US,30,31000.0
+C-034,Bluebonnet Structural Services,Government/Institutional,Lawton,OK,US,60,227000.0
+C-035,Zenith Electric Partners,Government/Institutional,El Paso,TX,US,60,361000.0
+C-036,Crossroads Plumbing Inc,Specialty Contractors,Abilene,TX,US,30,142000.0
+C-037,Vista Renovations Services,Facilities Management,Santa Fe,NM,US,30,64000.0
+C-038,Ivy Remodeling Inc,Specialty Contractors,Little Rock,AR,US,30,150000.0
+C-039,Redstone Site Services,Specialty Contractors,Midland,TX,US,30,145000.0
+C-040,Brazos Pro Supply,Facilities Management,Fayetteville,AR,US,30,30000.0
+C-041,Lone Star Plumbing Group,General Contractors,El Paso,TX,US,30,162000.0
+C-042,Pine Group,Small Accounts,Norman,OK,US,15,3000.0
+C-043,Elm Home Company,Facilities Management,Albuquerque,NM,US,30,38000.0
+C-044,Bison Development Corp,Specialty Contractors,Monroe,LA,US,30,38000.0
+C-045,Eagle Industrial Supply,Specialty Contractors,Odessa,TX,US,30,30000.0
+C-046,Eagle Pro Group,Facilities Management,Lafayette,LA,US,30,74000.0
+C-047,Nexus Project Enterprises,Specialty Contractors,McKinney,TX,US,30,101000.0
+C-048,Sentinel Commercial Supply,General Contractors,Abilene,TX,US,30,233000.0
+C-049,Apex Technical Services,Facilities Management,Plano,TX,US,30,68000.0
+C-050,Delta Company,Small Accounts,Carrollton,TX,US,15,9000.0
+C-051,Lark LLC,Small Accounts,Allen,TX,US,15,13000.0
+C-052,Gulf Coast Technical Supply,General Contractors,Lawton,OK,US,30,213000.0
+C-053,Quail Electric Company,Specialty Contractors,Hattiesburg,MS,US,30,64000.0
+C-054,Nexus Industrial Corp,General Contractors,Carrollton,TX,US,30,78000.0
+C-055,Delta Facility Supply,Retail/Hardware Stores,Broken Arrow,OK,US,45,124000.0
+C-056,Lark Contracting Company,Facilities Management,Plano,TX,US,30,26000.0
+C-057,Zenith Engineering Services,Facilities Management,Broken Arrow,OK,US,30,89000.0
+C-058,Liberty Development Partners,General Contractors,Gulfport,MS,US,30,74000.0
+C-059,Jade Site Company,General Contractors,Monroe,LA,US,30,112000.0
+C-060,Hawk LLC,Small Accounts,Lafayette,LA,US,15,9000.0
+C-061,Ridge Associates,Small Accounts,Broken Arrow,OK,US,15,8000.0
+C-062,Jasper Facility Group,Retail/Hardware Stores,El Paso,TX,US,45,63000.0
+C-063,Drake Maintenance Solutions,Specialty Contractors,Carrollton,TX,US,30,77000.0
+C-064,Quail Company,Small Accounts,Arlington,TX,US,15,6000.0
+C-065,Ridge Property Partners,Retail/Hardware Stores,Carrollton,TX,US,45,127000.0
+C-066,Bison Industrial Partners,Specialty Contractors,Oklahoma City,OK,US,30,82000.0
+C-067,United Development Group,Retail/Hardware Stores,Abilene,TX,US,45,131000.0
+C-068,Harbor Builders Group,Specialty Contractors,Plano,TX,US,30,82000.0
+C-069,Knox Maintenance Associates,Specialty Contractors,Fayetteville,AR,US,30,133000.0
+C-070,Lone Star Construction Company,General Contractors,Las Cruces,NM,US,30,244000.0
+C-071,Heritage Corp,Small Accounts,Santa Fe,NM,US,15,6000.0
+C-072,Alliance Maintenance LLC,Specialty Contractors,Memphis,TN,US,30,103000.0
+C-073,Keller Co,Small Accounts,Corpus Christi,TX,US,15,12000.0
+C-074,Legacy Engineering Supply,Government/Institutional,Nashville,TN,US,60,362000.0
+C-075,Sentinel Maintenance Associates,Specialty Contractors,Atlanta,GA,US,30,73000.0
+C-076,Silver Creek Services,Small Accounts,Albuquerque,NM,US,15,10000.0
+C-077,Diamond Company,Small Accounts,Odessa,TX,US,15,4000.0
+C-078,Capitol Site Co,Specialty Contractors,Shreveport,LA,US,30,45000.0
+C-079,Zenith Company,Small Accounts,Allen,TX,US,15,13000.0
+C-080,Eagle Services,Small Accounts,Monroe,LA,US,15,13000.0
+C-081,Jade Development Enterprises,Government/Institutional,Frisco,TX,US,60,428000.0
+C-082,Grove Facility Partners,Facilities Management,Gulfport,MS,US,30,25000.0
+C-083,Ivy Mechanical Company,General Contractors,Houston,TX,US,30,246000.0
+C-084,Silver Creek Pro Company,General Contractors,Lawton,OK,US,30,113000.0
+C-085,Golden Trade Corp,General Contractors,Austin,TX,US,30,237000.0
+C-086,Ranger Corp,Small Accounts,Austin,TX,US,15,4000.0
+C-087,United Solutions,Small Accounts,Irving,TX,US,15,7000.0
+C-088,Ranger Electric Inc,Retail/Hardware Stores,Broken Arrow,OK,US,45,111000.0
+C-089,Ironwood Inc,Small Accounts,Corpus Christi,TX,US,15,14000.0
+C-090,Delta Remodeling Solutions,General Contractors,San Antonio,TX,US,30,182000.0
+C-091,Rio Facility Partners,Retail/Hardware Stores,Amarillo,TX,US,45,82000.0
+C-092,Mesa Group,Small Accounts,Tyler,TX,US,15,11000.0
+C-093,Lone Star Facility Solutions,General Contractors,Monroe,LA,US,30,249000.0
+C-094,Lone Star Facility Corp,Facilities Management,Savannah,GA,US,30,24000.0
+C-095,Horizon LLC,Small Accounts,El Paso,TX,US,15,3000.0
+C-096,Skyline Trade Company,Specialty Contractors,Dallas,TX,US,30,39000.0
+C-097,Keystone Co,Small Accounts,Flower Mound,TX,US,15,11000.0
+C-098,Frontier Contracting Group,General Contractors,Amarillo,TX,US,30,113000.0
+C-099,Cypress Engineering Co,General Contractors,Shreveport,LA,US,30,141000.0
+C-100,Benchmark Partners,Small Accounts,Broken Arrow,OK,US,15,6000.0
+C-101,Northstar Pro Supply,Specialty Contractors,Gulfport,MS,US,30,75000.0
+C-102,Diamond Building Inc,Retail/Hardware Stores,Tyler,TX,US,45,111000.0
+C-103,Grove Enterprises,Small Accounts,Arlington,TX,US,15,3000.0
+C-104,Lone Star LLC,Small Accounts,Monroe,LA,US,15,10000.0
+C-105,Falcon Design Associates,Retail/Hardware Stores,Fort Worth,TX,US,45,69000.0
+C-106,Lone Star Development Group,Specialty Contractors,Santa Fe,NM,US,30,53000.0
+C-107,Apex Project LLC,Facilities Management,San Antonio,TX,US,30,80000.0
+C-108,Imperial Inc,Small Accounts,Shreveport,LA,US,15,8000.0
+C-109,Highland Construction Supply,General Contractors,Monroe,LA,US,30,227000.0
+C-110,Drake Engineering Partners,Retail/Hardware Stores,Odessa,TX,US,45,147000.0
+C-111,Emerald Mechanical Associates,Specialty Contractors,Monroe,LA,US,30,55000.0
+C-112,Vista Supply,Small Accounts,Fayetteville,AR,US,15,11000.0
+C-113,Elm Contracting Partners,Specialty Contractors,Lawton,OK,US,30,137000.0
+C-114,Jasper Pro Inc,Retail/Hardware Stores,Fayetteville,AR,US,45,110000.0
+C-115,Lone Star Solutions,Small Accounts,San Antonio,TX,US,15,6000.0
+C-116,Quail Commercial Solutions,Specialty Contractors,Tyler,TX,US,30,34000.0
+C-117,Summit Maintenance Solutions,Specialty Contractors,Hattiesburg,MS,US,30,143000.0
+C-118,Jade Industrial Supply,Retail/Hardware Stores,Frisco,TX,US,45,171000.0
+C-119,Lakeside Technical Corp,Facilities Management,Shreveport,LA,US,30,62000.0
+C-120,Grove Associates,Small Accounts,New Orleans,LA,US,15,6000.0
+C-121,Ironwood Supply,Small Accounts,Beaumont,TX,US,15,10000.0
+C-122,Gulf Coast Structural Associates,Specialty Contractors,Jonesboro,AR,US,30,123000.0
+C-123,Drake Industrial Services,General Contractors,Carrollton,TX,US,30,217000.0
+C-124,Imperial Associates,Small Accounts,Lake Charles,LA,US,15,2000.0
+C-125,Gulf Coast Structural LLC,Specialty Contractors,Birmingham,AL,US,30,58000.0
+C-126,Northstar Renovations Inc,Facilities Management,Lawton,OK,US,30,26000.0
+C-127,Vista Engineering Supply,Facilities Management,Fayetteville,AR,US,30,57000.0
+C-128,Rio Corp,Small Accounts,Beaumont,TX,US,15,9000.0
+C-129,Southwest Supply,Small Accounts,Midland,TX,US,15,8000.0
+C-130,Magnolia Electric Supply,Facilities Management,Rio Rancho,NM,US,30,94000.0
+C-131,Trinity Site Associates,Specialty Contractors,Dallas,TX,US,30,143000.0
+C-132,Brazos General Co,Facilities Management,Corpus Christi,TX,US,30,97000.0
+C-133,Keller Engineering Services,Specialty Contractors,Lafayette,LA,US,30,116000.0
+C-134,Silver Creek Facility Services,Facilities Management,Austin,TX,US,30,36000.0
+C-135,Titan Inc,Small Accounts,Nashville,TN,US,15,12000.0
+C-136,Eagle Group,Small Accounts,Knoxville,TN,US,15,11000.0
+C-137,Infinity Partners,Small Accounts,Shreveport,LA,US,15,10000.0
+C-138,Archer Home LLC,General Contractors,Las Cruces,NM,US,30,218000.0
+C-139,Hawk Inc,Small Accounts,Lake Charles,LA,US,15,4000.0
+C-140,Highland Company,Small Accounts,Gulfport,MS,US,15,14000.0
+C-141,Vanguard Plumbing Enterprises,General Contractors,Beaumont,TX,US,30,59000.0
+C-142,United Co,Small Accounts,Fort Smith,AR,US,15,6000.0
+C-143,Liberty Renovations Group,Retail/Hardware Stores,Flower Mound,TX,US,45,104000.0
+C-144,Frontier Engineering Partners,Retail/Hardware Stores,Gulfport,MS,US,45,176000.0
+C-145,Titan Property Enterprises,Retail/Hardware Stores,Broken Arrow,OK,US,45,44000.0
+C-146,Jade Renovations Solutions,Retail/Hardware Stores,Lewisville,TX,US,45,92000.0
+C-147,Quantum Property Enterprises,General Contractors,Rio Rancho,NM,US,30,243000.0
+C-148,Trinity Services,Small Accounts,Plano,TX,US,15,6000.0
+C-149,Oakridge Design Partners,Retail/Hardware Stores,Irving,TX,US,45,187000.0
+C-150,Rio Supply,Small Accounts,Austin,TX,US,15,12000.0
+C-151,Diamond Commercial Supply,Specialty Contractors,Shreveport,LA,US,30,88000.0
+C-152,Liberty Supply,Small Accounts,Roswell,NM,US,15,11000.0
+C-153,Titan Site Enterprises,Retail/Hardware Stores,Houston,TX,US,45,83000.0
+C-154,Bluebonnet Renovations Co,Facilities Management,New Orleans,LA,US,30,19000.0
+C-155,Jade Technical Corp,Specialty Contractors,Frisco,TX,US,30,79000.0
+C-156,Western Site Inc,General Contractors,Fort Worth,TX,US,30,211000.0
+C-157,Magnolia Maintenance Company,Specialty Contractors,Norman,OK,US,30,131000.0
+C-158,Mission Structural Group,Specialty Contractors,Plano,TX,US,30,43000.0
+C-159,Silver Creek Home LLC,General Contractors,Albuquerque,NM,US,30,169000.0
+C-160,Patriot Engineering Associates,Facilities Management,Lafayette,LA,US,30,93000.0
+C-161,Western Electric Solutions,Retail/Hardware Stores,Albuquerque,NM,US,45,142000.0
+C-162,Nexus Services,Small Accounts,Las Cruces,NM,US,15,3000.0
+C-163,Apex Site Solutions,Facilities Management,El Paso,TX,US,30,55000.0
+C-164,Magnolia Mechanical Co,Government/Institutional,Fayetteville,AR,US,60,441000.0
+C-165,Golden Builders Co,Retail/Hardware Stores,Jonesboro,AR,US,45,157000.0
+C-166,Highland Maintenance LLC,Facilities Management,Waco,TX,US,30,93000.0
+C-167,Ironwood Plumbing Associates,Retail/Hardware Stores,Nashville,TN,US,45,199000.0
+C-168,Quail Engineering Group,Facilities Management,Tyler,TX,US,30,73000.0
+C-169,Zenith Site Co,General Contractors,Richardson,TX,US,30,239000.0
+C-170,Eagle Maintenance Company,Retail/Hardware Stores,Norman,OK,US,45,149000.0
+C-171,Falcon Trade Partners,Facilities Management,Allen,TX,US,30,80000.0
+C-172,Granite Plumbing Enterprises,Facilities Management,Memphis,TN,US,30,89000.0
+C-173,Alliance General Partners,Specialty Contractors,Lafayette,LA,US,30,47000.0
+C-174,Zenith Contracting Inc,Specialty Contractors,Frisco,TX,US,30,47000.0
+C-175,Oak Technical Corp,General Contractors,Beaumont,TX,US,30,82000.0
+C-176,Lone Star Services,Small Accounts,McKinney,TX,US,15,11000.0
+C-177,Delta Plumbing Supply,Specialty Contractors,New Orleans,LA,US,30,122000.0
+C-178,Titan Solutions,Small Accounts,Lafayette,LA,US,15,11000.0
+C-179,Junction Commercial Partners,Government/Institutional,Irving,TX,US,60,439000.0
+C-180,Harbor Property Partners,General Contractors,Round Rock,TX,US,30,65000.0
+C-181,Frontier General Group,Specialty Contractors,Edmond,OK,US,30,122000.0
+C-182,Lakeside Pro Supply,Retail/Hardware Stores,Fayetteville,AR,US,45,102000.0
+C-183,Infinity Industrial Partners,Facilities Management,Broken Arrow,OK,US,30,31000.0
+C-184,Bison Maintenance Company,Retail/Hardware Stores,Frisco,TX,US,45,34000.0
+C-185,Elm Builders Associates,General Contractors,Lubbock,TX,US,30,167000.0
+C-186,Archer Maintenance Inc,Specialty Contractors,Round Rock,TX,US,30,67000.0
+C-187,Zenith Structural Company,Specialty Contractors,Knoxville,TN,US,30,109000.0
+C-188,Cypress Project Associates,General Contractors,Flower Mound,TX,US,30,130000.0
+C-189,Patriot Inc,Small Accounts,Monroe,LA,US,15,9000.0
+C-190,Titan Property LLC,General Contractors,Flower Mound,TX,US,30,225000.0
+C-191,Fox Contracting Enterprises,Facilities Management,Dallas,TX,US,30,39000.0
+C-192,Brazos Remodeling Enterprises,Retail/Hardware Stores,Springdale,AR,US,45,140000.0
+C-193,Liberty Electric Partners,Government/Institutional,Norman,OK,US,60,89000.0
+C-194,Pine Technical Company,Facilities Management,Abilene,TX,US,30,92000.0
+C-195,Gulf Coast Remodeling LLC,Government/Institutional,Abilene,TX,US,60,303000.0
+C-196,Metro Group,Small Accounts,San Antonio,TX,US,15,14000.0
+C-197,Vista Pro Services,Facilities Management,Lawton,OK,US,30,40000.0
+C-198,United Project Partners,Retail/Hardware Stores,Flower Mound,TX,US,45,196000.0
+C-199,Oakridge Home Supply,Specialty Contractors,Shreveport,LA,US,30,37000.0
+C-200,Jasper Site Supply,General Contractors,McKinney,TX,US,30,137000.0
+C-201,Nexus Corp,Small Accounts,Grand Prairie,TX,US,15,9000.0
+C-202,Pioneer Services,Small Accounts,San Antonio,TX,US,15,9000.0
+C-203,Trinity Inc,Small Accounts,Fayetteville,AR,US,15,15000.0
+C-204,Stone Plumbing Corp,Specialty Contractors,Austin,TX,US,30,113000.0
+C-205,Diamond Technical Company,Facilities Management,Houston,TX,US,30,87000.0
+C-206,Metro Associates,Small Accounts,Plano,TX,US,15,6000.0
+C-207,Horizon Maintenance Solutions,General Contractors,El Paso,TX,US,30,61000.0
+C-208,Benchmark Trade Partners,Specialty Contractors,Hattiesburg,MS,US,30,133000.0
+C-209,Drake Engineering Solutions,General Contractors,Broken Arrow,OK,US,30,156000.0
+C-210,Nexus Engineering Inc,Specialty Contractors,Santa Fe,NM,US,30,50000.0
+C-211,Magnolia Associates,Small Accounts,Springdale,AR,US,15,11000.0
+C-212,Vanguard Mechanical Services,General Contractors,Allen,TX,US,30,96000.0
+C-213,Keller Industrial Corp,Specialty Contractors,Roswell,NM,US,30,44000.0
+C-214,Pinnacle Development Supply,Specialty Contractors,Lubbock,TX,US,30,148000.0
+C-215,Upland Partners,Small Accounts,Fayetteville,AR,US,15,4000.0
+C-216,Noble Trade Solutions,Retail/Hardware Stores,Edmond,OK,US,45,68000.0
+C-217,Maverick Site Co,Specialty Contractors,Nashville,TN,US,30,97000.0
+C-218,Southwest Solutions,Small Accounts,Lafayette,LA,US,15,6000.0
+C-219,Diamond Construction Solutions,Specialty Contractors,Albuquerque,NM,US,30,79000.0
+C-220,Maverick Plumbing Supply,General Contractors,Lubbock,TX,US,30,134000.0
+C-221,Gulf Coast Site Solutions,Specialty Contractors,Rio Rancho,NM,US,30,92000.0
+C-222,Patriot Co,Small Accounts,Round Rock,TX,US,15,6000.0
+C-223,Mission LLC,Small Accounts,Plano,TX,US,15,4000.0
+C-224,Brazos Structural Company,Specialty Contractors,Las Cruces,NM,US,30,45000.0
+C-225,United Trade Co,General Contractors,Lake Charles,LA,US,30,165000.0
+C-226,Vista Contracting Inc,Retail/Hardware Stores,Denton,TX,US,45,61000.0
+C-227,Lone Star Supply,Small Accounts,Nashville,TN,US,15,15000.0
+C-228,Mission Engineering LLC,General Contractors,Knoxville,TN,US,30,99000.0
+C-229,Bluebonnet Site Corp,Retail/Hardware Stores,Norman,OK,US,45,142000.0
+C-230,Ranger Renovations Inc,Retail/Hardware Stores,Irving,TX,US,45,99000.0
+C-231,Fox Structural Solutions,Specialty Contractors,Baton Rouge,LA,US,30,102000.0
+C-232,Golden Construction Partners,General Contractors,Edmond,OK,US,30,249000.0
+C-233,Pacific Associates,Small Accounts,Odessa,TX,US,15,6000.0
+C-234,Vanguard Construction LLC,General Contractors,New Orleans,LA,US,30,96000.0
+C-235,United Home Partners,Specialty Contractors,Fayetteville,AR,US,30,107000.0
+C-236,Titan Builders Co,General Contractors,Grand Prairie,TX,US,30,103000.0
+C-237,Oak Associates,Small Accounts,Corpus Christi,TX,US,15,11000.0
+C-238,Canyon Industrial Co,Retail/Hardware Stores,Tulsa,OK,US,45,30000.0
+C-239,Western Solutions,Small Accounts,Augusta,GA,US,15,6000.0
+C-240,Quail Structural Co,Facilities Management,Lawton,OK,US,30,70000.0
+C-241,Liberty General LLC,General Contractors,El Paso,TX,US,30,118000.0
+C-242,Kingston LLC,Small Accounts,San Antonio,TX,US,15,6000.0
+C-243,Apex Structural Associates,Retail/Hardware Stores,Oklahoma City,OK,US,45,200000.0
+C-244,Diamond Site Solutions,Specialty Contractors,Waco,TX,US,30,78000.0
+C-245,Imperial Partners,Small Accounts,Las Cruces,NM,US,15,3000.0
+C-246,Bison Builders Enterprises,Retail/Hardware Stores,Austin,TX,US,45,138000.0
+C-247,Skyline Electric Enterprises,Facilities Management,Birmingham,AL,US,30,76000.0
+C-248,Hawk Construction Associates,General Contractors,Dallas,TX,US,30,72000.0
+C-249,Southwest Commercial Group,Specialty Contractors,Mesquite,TX,US,30,25000.0
+C-250,Bluebonnet Company,Small Accounts,Fayetteville,AR,US,15,9000.0
+C-251,Pine Pro Partners,General Contractors,Tyler,TX,US,30,156000.0
+C-252,Lark Home Company,Facilities Management,Waco,TX,US,30,56000.0
+C-253,Atlas Associates,Small Accounts,Tyler,TX,US,15,15000.0
+C-254,Ironwood Trade Inc,Specialty Contractors,Roswell,NM,US,30,94000.0
+C-255,Fox Enterprises,Small Accounts,Houston,TX,US,15,8000.0
+C-256,Falcon Property Corp,Specialty Contractors,Las Cruces,NM,US,30,121000.0
+C-257,Skyline LLC,Small Accounts,Gulfport,MS,US,15,10000.0
+C-258,Mesa Renovations Services,Government/Institutional,Monroe,LA,US,60,371000.0
+C-259,Ranger Mechanical Partners,Retail/Hardware Stores,Denton,TX,US,45,85000.0
+C-260,Rio Associates,Small Accounts,Fort Worth,TX,US,15,4000.0
+C-261,Horizon Supply,Small Accounts,Memphis,TN,US,15,13000.0
+C-262,Metro Trade Services,Government/Institutional,Grand Prairie,TX,US,60,81000.0
+C-263,Grove Remodeling Supply,Specialty Contractors,Plano,TX,US,30,83000.0
+C-264,Heritage Partners,Small Accounts,Norman,OK,US,15,3000.0
+C-265,Gulf Coast Pro Associates,Facilities Management,Savannah,GA,US,30,89000.0
+C-266,Alliance Building Group,Retail/Hardware Stores,Allen,TX,US,45,52000.0
+C-267,Noble Project Enterprises,Retail/Hardware Stores,Knoxville,TN,US,45,61000.0
+C-268,Pinnacle Associates,Small Accounts,Mesquite,TX,US,15,13000.0
+C-269,Nexus Building Services,Retail/Hardware Stores,Richardson,TX,US,45,79000.0
+C-270,Oak Corp,Small Accounts,Richardson,TX,US,15,5000.0
+C-271,Hawk Technical Group,Retail/Hardware Stores,Atlanta,GA,US,45,80000.0
+C-272,Redstone Remodeling Group,Government/Institutional,Fort Smith,AR,US,60,417000.0
+C-273,Alliance Enterprises,Small Accounts,Broken Arrow,OK,US,15,9000.0
+C-274,Granite Contracting LLC,General Contractors,Frisco,TX,US,30,184000.0
+C-275,Heritage Enterprises,Small Accounts,Lawton,OK,US,15,4000.0
+C-276,Oakridge Industrial Group,Specialty Contractors,Abilene,TX,US,30,93000.0
+C-277,Magnolia Plumbing Associates,Specialty Contractors,Broken Arrow,OK,US,30,99000.0
+C-278,Frontier Remodeling Supply,Specialty Contractors,Carrollton,TX,US,30,35000.0
+C-279,Vanguard Building Company,Specialty Contractors,Fort Worth,TX,US,30,95000.0
+C-280,Patriot Industrial Supply,Government/Institutional,Waco,TX,US,60,272000.0

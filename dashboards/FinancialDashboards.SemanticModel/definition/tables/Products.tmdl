@@ -1,0 +1,53 @@
+/// Product catalog. ~160 SKUs across 6 categories (Electrical Supplies, Plumbing Materials, HVAC Components, Safety Equipment, Fasteners & Hardware, Lighting). UnitCost and UnitPrice are base/list values - actual transaction prices may vary due to inflation and discounts. Key column: ProductID.
+table Products
+	lineageTag: 0249d590-fe98-46ff-bc09-a6669ccadf1c
+
+	column ProductID
+		dataType: string
+		lineageTag: edb97f4b-12d7-4d30-9459-194000160d72
+		sourceColumn: ProductID
+
+	column ProductName
+		dataType: string
+		lineageTag: 0fad2b43-4a0b-47ed-8530-82885bb78119
+		sourceColumn: ProductName
+
+	column Category
+		dataType: string
+		lineageTag: fee2ae47-537e-4c40-ab8e-12010285253d
+		sourceColumn: Category
+
+	column UnitCost
+		dataType: double
+		formatString: $#,##0.00
+		lineageTag: bd0c2196-ee1b-4273-beae-3fbf045311db
+		sourceColumn: UnitCost
+
+	column UnitPrice
+		dataType: double
+		formatString: $#,##0.00
+		lineageTag: 880a4240-025e-4da7-bc57-5d6b49696cd8
+		sourceColumn: UnitPrice
+
+	column Weight
+		dataType: double
+		lineageTag: 8226fc97-b976-4a48-84a7-e07ff4e0d975
+		sourceColumn: Weight
+
+	column IsActive
+		dataType: boolean
+		lineageTag: c43c0686-56eb-4f88-b569-77f7bbf20177
+		sourceColumn: IsActive
+
+	partition Products = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Projects\financial-dashboards\data\Products.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"UnitCost", type number}, {"UnitPrice", type number}, {"Weight", type number}, {"IsActive", type logical}})
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+

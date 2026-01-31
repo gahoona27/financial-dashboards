@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "154ab96977307f85aa83",
+  "position": {
+    "x": 770,
+    "y": 560,
+    "z": 1000,
+    "height": 152,
+    "width": 494
+  },
+  "visual": {
+    "visualType": "multiRowCard",
+    "query": {
+      "queryState": {
+        "Fields": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Bad Debt"
+                }
+              },
+              "queryRef": "_Measures.Bad Debt",
+              "nativeQueryRef": "Bad Debt"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Days to Pay"
+                }
+              },
+              "queryRef": "_Measures.Avg Days to Pay",
+              "nativeQueryRef": "Avg Days to Pay"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Discount Capture Rate"
+                }
+              },
+              "queryRef": "_Measures.Discount Capture Rate",
+              "nativeQueryRef": "Discount Capture Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total Discounts Taken"
+                }
+              },
+              "queryRef": "_Measures.Total Discounts Taken",
+              "nativeQueryRef": "Total Discounts Taken"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

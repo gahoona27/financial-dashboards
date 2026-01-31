@@ -1,0 +1,60 @@
+/// Sales order line items. ~150,000 lines with ~4 lines per order. Contains both UnitPrice (selling price with inflation) and UnitCost (cost basis with faster inflation - enables margin analysis). LineTotal = Quantity * UnitPrice * (1 - Discount). Key column: LineID.
+table SalesOrderLines
+	lineageTag: 28fe1b58-9f35-422c-8e45-0b604add4cbd
+
+	column LineID
+		dataType: string
+		lineageTag: 08220f53-e187-4cd7-8f0a-0f3d611d9bdd
+		sourceColumn: LineID
+
+	column OrderID
+		dataType: string
+		lineageTag: 2585dacd-0d74-4228-9d6b-d724acfd5d50
+		sourceColumn: OrderID
+
+	column ProductID
+		dataType: string
+		lineageTag: e1a90130-7c92-4bab-9b41-4d86ce0bbf31
+		sourceColumn: ProductID
+
+	column Quantity
+		dataType: int64
+		lineageTag: 0884ccbf-3910-429e-aef7-ae4a01979105
+		sourceColumn: Quantity
+
+	column UnitPrice
+		dataType: double
+		formatString: $#,##0.00
+		lineageTag: 421466b4-0bf3-43cb-a736-3b39947c8f48
+		sourceColumn: UnitPrice
+
+	column UnitCost
+		dataType: double
+		formatString: $#,##0.00
+		lineageTag: b31136e6-3b73-4c9e-bb57-70136001dd38
+		sourceColumn: UnitCost
+
+	column Discount
+		dataType: double
+		formatString: 0.00%
+		lineageTag: d4b64a36-b5f9-44ea-a563-dbd70805c18e
+		sourceColumn: Discount
+
+	column LineTotal
+		dataType: double
+		formatString: $#,##0.00
+		lineageTag: f1f2fec9-d087-4ee5-aae0-83cba2353f86
+		sourceColumn: LineTotal
+
+	partition SalesOrderLines = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Projects\financial-dashboards\data\SalesOrderLines.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"Quantity", Int64.Type}, {"UnitPrice", type number}, {"UnitCost", type number}, {"Discount", type number}, {"LineTotal", type number}})
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+

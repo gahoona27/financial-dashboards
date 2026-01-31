@@ -1,0 +1,54 @@
+/// Monthly end-of-month inventory positions by product and warehouse. ~14,500 snapshots. QuantityOnHand = 0 indicates a stockout. TotalValue = QuantityOnHand * UnitCost. Use with COGS to calculate inventory turnover.
+table InventorySnapshots
+	lineageTag: c43bcf02-4f7b-4124-9072-e0a24045e727
+
+	column SnapshotDate
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 5e6420c2-470b-4a6c-b249-9052dd9997f7
+		summarizeBy: none
+		sourceColumn: SnapshotDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductID
+		dataType: string
+		lineageTag: 10f4e1d2-4f5f-430f-bdf6-bd5d359acbe5
+		sourceColumn: ProductID
+
+	column WarehouseID
+		dataType: string
+		lineageTag: 4f8f2cdc-227a-4a0b-9d16-cd610f88b2b4
+		sourceColumn: WarehouseID
+
+	column QuantityOnHand
+		dataType: int64
+		lineageTag: 7df8d965-4032-4997-8ad2-c29204a66f1f
+		sourceColumn: QuantityOnHand
+
+	column UnitCost
+		dataType: double
+		formatString: $#,##0.00
+		lineageTag: 41cb8131-6371-41c6-86d1-091478280fe2
+		sourceColumn: UnitCost
+
+	column TotalValue
+		dataType: double
+		formatString: $#,##0.00
+		lineageTag: 5e27fe71-4860-4ed9-864f-d9596aeed0d1
+		sourceColumn: TotalValue
+
+	partition InventorySnapshots = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Projects\financial-dashboards\data\InventorySnapshots.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"SnapshotDate", type date}, {"QuantityOnHand", Int64.Type}, {"UnitCost", type number}, {"TotalValue", type number}})
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+

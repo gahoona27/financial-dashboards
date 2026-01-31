@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cash Flow & AR/AP — Crestline Distribution Group</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+/* ============================================================
+   Financial Dashboards — Power BI Wireframe Theme
+
+   Design constraints:
+   - Font: Segoe UI (Power BI native)
+   - Colors map 1:1 to a PBI theme.json
+   - Card-based layout (PBI visual containers)
+   - No effects that PBI cannot reproduce
+   ============================================================ */
+
+/* --- CSS Variables (maps to PBI theme.json) --- */
+:root {
+  /* Primary palette */
+  --color-primary:       #1B3A5C;   /* Dark navy — headers, titles */
+  --color-secondary:     #2E86C1;   /* Medium blue — primary data series */
+  --color-accent:        #5DADE2;   /* Light blue — secondary data */
+  --color-teal:          #17A589;   /* Teal — tertiary data */
+
+  /* Semantic colors */
+  --color-positive:      #27AE60;   /* Green — favorable KPIs */
+  --color-negative:      #E74C3C;   /* Red — unfavorable KPIs */
+  --color-warning:       #F39C12;   /* Amber — caution */
+  --color-neutral:       #85929E;   /* Gray — neutral/muted */
+
+  /* Data visualization palette (8 colors, PBI order) */
+  --data-1: #2E86C1;
+  --data-2: #E74C3C;
+  --data-3: #27AE60;
+  --data-4: #F39C12;
+  --data-5: #8E44AD;
+  --data-6: #E67E22;
+  --data-7: #1ABC9C;
+  --data-8: #34495E;
+
+  /* Surfaces */
+  --bg-page:             #F0F2F5;   /* Page canvas */
+  --bg-card:             #FFFFFF;   /* Visual container */
+  --bg-header:           #1B3A5C;   /* Top header bar */
+  --border-card:         #E5E8EC;   /* Card border */
+  --shadow-card:         0 1px 3px rgba(0,0,0,0.08);
+
+  /* Typography */
+  --font-family:         'Segoe UI', -apple-system, sans-serif;
+  --text-primary:        #2C3E50;
+  --text-secondary:      #6C757D;
+  --text-muted:          #ADB5BD;
+  --text-inverse:        #FFFFFF;
+}
+
+/* --- Reset --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Page Container (simulates PBI canvas at 1280x720) --- */
+.dashboard-page {
+  width: 1280px;
+  min-height: 720px;
+  margin: 0 auto;
+  background: var(--bg-page);
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- Header Bar --- */
+.page-header {
+  background: var(--bg-header);
+  color: var(--text-inverse);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+}
+
+.page-header h1 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.page-header .subtitle {
+  font-size: 11px;
+  color: rgba(255,255,255,0.65);
+  font-weight: 400;
+}
+
+/* --- Navigation Tabs --- */
+.page-nav {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--border-card);
+  display: flex;
+  padding: 0 24px;
+  gap: 0;
+}
+
+.page-nav a {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 10px 16px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.page-nav a:hover {
+  color: var(--text-primary);
+}
+
+.page-nav a.active {
+  color: var(--color-secondary);
+  border-bottom-color: var(--color-secondary);
+  font-weight: 600;
+}
+
+/* --- Content Area --- */
+.page-content {
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* --- Slicer Row (filter bar) --- */
+.slicer-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.slicer {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-family: var(--font-family);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: default;
+}
+
+.slicer .slicer-label {
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+
+.slicer .slicer-value {
+  font-weight: 500;
+}
+
+.slicer .slicer-arrow {
+  color: var(--text-muted);
+  font-size: 8px;
+}
+
+/* --- KPI Card Row --- */
+.kpi-row {
+  display: grid;
+  gap: 12px;
+}
+
+.kpi-row.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.kpi-row.cols-5 { grid-template-columns: repeat(5, 1fr); }
+.kpi-row.cols-6 { grid-template-columns: repeat(6, 1fr); }
+
+.kpi-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 6px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kpi-card .kpi-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+}
+
+.kpi-card .kpi-value {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.kpi-card .kpi-trend {
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.kpi-card .kpi-trend.positive { color: var(--color-positive); }
+.kpi-card .kpi-trend.negative { color: var(--color-negative); }
+.kpi-card .kpi-trend.neutral  { color: var(--color-neutral); }
+
+/* --- Chart Cards --- */
+.chart-row {
+  display: grid;
+  gap: 12px;
+}
+
+.chart-row.cols-2 { grid-template-columns: 1fr 1fr; }
+.chart-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.chart-row.split-60-40 { grid-template-columns: 3fr 2fr; }
+.chart-row.split-40-60 { grid-template-columns: 2fr 3fr; }
+.chart-row.full { grid-template-columns: 1fr; }
+
+.chart-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 6px;
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-card .chart-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.chart-card .chart-subtitle {
+  font-size: 10px;
+  color: var(--text-secondary);
+  margin-top: -8px;
+  margin-bottom: 12px;
+}
+
+.chart-card .chart-container {
+  flex: 1;
+  position: relative;
+  min-height: 180px;
+}
+
+.chart-card .chart-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* --- Table Visual --- */
+.table-visual {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.table-visual thead th {
+  background: var(--bg-page);
+  font-weight: 600;
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 2px solid var(--border-card);
+  color: var(--text-secondary);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.table-visual tbody td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border-card);
+  color: var(--text-primary);
+}
+
+.table-visual tbody tr:hover {
+  background: #F8F9FA;
+}
+
+.table-visual .number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.table-visual .positive { color: var(--color-positive); }
+.table-visual .negative { color: var(--color-negative); }
+
+/* --- Utility --- */
+.text-right { text-align: right; }
+.text-center { text-align: center; }
+.font-mono { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="dashboard-page">
+    <!-- Header Bar -->
+    <header class="page-header">
+      <div>
+        <h1>Crestline Distribution Group</h1>
+        <span class="subtitle">Financial Dashboards</span>
+      </div>
+      <div style="font-size: 12px; color: rgba(255,255,255,0.85);">
+        Data through Dec 2025
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="page-nav">
+      <a href="page1-executive.html">Executive Summary</a>
+      <a href="page2-sales.html">Sales Analysis</a>
+      <a href="page3-freight.html">Freight & Logistics</a>
+      <a href="page4-inventory.html">Inventory</a>
+      <a href="page5-cashflow.html" class="active">Cash Flow</a>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="page-content">
+      <!-- Slicer Row -->
+      <div class="slicer-row">
+        <div class="slicer">
+          <span class="slicer-label">Year</span>
+          <span class="slicer-value">2025</span>
+          <span class="slicer-arrow">▼</span>
+        </div>
+        <div class="slicer">
+          <span class="slicer-label">Segment</span>
+          <span class="slicer-value">All</span>
+          <span class="slicer-arrow">▼</span>
+        </div>
+      </div>
+
+      <!-- KPI Row -->
+      <div class="kpi-row cols-6">
+        <div class="kpi-card">
+          <div class="kpi-label">AR Balance</div>
+          <div class="kpi-value">$7.2M</div>
+          <div class="kpi-trend negative">▲ 5.1%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">AP Balance</div>
+          <div class="kpi-value">$4.1M</div>
+          <div class="kpi-trend neutral">▲ 3.8%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Net Cash Flow</div>
+          <div class="kpi-value">$2.8M</div>
+          <div class="kpi-trend positive">▲ 12.3%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">DSO</div>
+          <div class="kpi-value">34 days</div>
+          <div class="kpi-trend negative">▲ 1 day</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">DPO</div>
+          <div class="kpi-value">32 days</div>
+          <div class="kpi-trend negative">▼ 1 day</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Cash Cycle</div>
+          <div class="kpi-value">38 days</div>
+          <div class="kpi-trend negative">▲ 2 days</div>
+        </div>
+      </div>
+
+      <!-- Charts Row 1 -->
+      <div class="chart-row cols-2">
+        <div class="chart-card">
+          <div class="chart-title">Monthly Cash Inflows vs Outflows</div>
+          <div class="chart-container">
+            <canvas id="chartA"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Cumulative Net Cash Flow</div>
+          <div class="chart-container">
+            <canvas id="chartB"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row 2 -->
+      <div class="chart-row cols-2">
+        <div class="chart-card">
+          <div class="chart-title">Accounts Receivable — Aging Breakdown</div>
+          <div class="chart-container">
+            <canvas id="chartC"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Accounts Payable — Aging Breakdown</div>
+          <div class="chart-container">
+            <canvas id="chartD"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row 3 -->
+      <div class="chart-row split-60-40">
+        <div class="chart-card">
+          <div class="chart-title">Working Capital Metrics — Monthly Trend</div>
+          <div class="chart-container">
+            <canvas id="chartE"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Bad Debt & Collection Risk</div>
+          <table class="table-visual">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th class="number">Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Total Bad Debt (90+ unpaid)</td>
+                <td class="number">$1.42M</td>
+              </tr>
+              <tr>
+                <td>Bad Debt % of Revenue</td>
+                <td class="number negative">1.8%</td>
+              </tr>
+              <tr>
+                <td>Avg Days to Pay</td>
+                <td class="number">38 days</td>
+              </tr>
+              <tr>
+                <td>Discount Capture Rate</td>
+                <td class="number negative">62%</td>
+              </tr>
+              <tr>
+                <td>Discounts Taken YTD</td>
+                <td class="number">$284K</td>
+              </tr>
+              <tr>
+                <td>Total Discounts Available</td>
+                <td class="number">$458K</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Chart.js Global Defaults
+    Chart.defaults.font.family = "'Segoe UI', -apple-system, sans-serif";
+    Chart.defaults.font.size = 11;
+    Chart.defaults.color = '#6C757D';
+    Chart.defaults.plugins.tooltip.backgroundColor = '#2C3E50';
+    Chart.defaults.plugins.tooltip.titleFont = { size: 12, weight: '600' };
+    Chart.defaults.plugins.tooltip.bodyFont = { size: 11 };
+    Chart.defaults.plugins.tooltip.padding = 10;
+    Chart.defaults.plugins.tooltip.cornerRadius = 4;
+    Chart.defaults.scale.grid = { color: '#E5E8EC' };
+    Chart.defaults.scale.border = { display: false };
+
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    // Chart A: Monthly Cash Inflows vs Outflows
+    new Chart(document.getElementById('chartA'), {
+      type: 'bar',
+      data: {
+        labels: months,
+        datasets: [
+          {
+            label: 'Cash Received',
+            data: [5.8, 6.0, 6.2, 6.5, 6.9, 6.6, 7.1, 7.5, 7.2, 6.7, 6.3, 6.4],
+            backgroundColor: '#27AE60',
+            borderRadius: 2
+          },
+          {
+            label: 'Cash Paid',
+            data: [4.6, 4.8, 5.0, 5.2, 5.5, 5.3, 5.7, 6.0, 5.8, 5.4, 5.1, 5.2],
+            backgroundColor: '#E74C3C',
+            borderRadius: 2
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: { font: { size: 10 } }
+          }
+        },
+        scales: {
+          y: {
+            ticks: {
+              callback: function(value) { return '$' + value + 'M'; }
+            }
+          }
+        }
+      }
+    });
+
+    // Chart B: Cumulative Net Cash Flow
+    new Chart(document.getElementById('chartB'), {
+      type: 'line',
+      data: {
+        labels: months,
+        datasets: [{
+          label: 'Cumulative',
+          data: [1.2, 2.4, 3.6, 4.9, 6.3, 7.6, 9.0, 10.5, 11.9, 13.2, 14.4, 15.6],
+          borderColor: '#2E86C1',
+          backgroundColor: 'rgba(46,134,193,0.12)',
+          fill: true,
+          borderWidth: 2.5,
+          tension: 0.3,
+          pointRadius: 3,
+          pointBackgroundColor: '#2E86C1'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: {
+            ticks: {
+              callback: function(value) { return '$' + value + 'M'; }
+            }
+          }
+        }
+      }
+    });
+
+    // Chart C: AR Aging Breakdown (Stacked)
+    new Chart(document.getElementById('chartC'), {
+      type: 'bar',
+      data: {
+        labels: months,
+        datasets: [
+          {
+            label: 'Current (0-30)',
+            data: [3.2, 3.3, 3.4, 3.5, 3.6, 3.5, 3.7, 3.8, 3.7, 3.6, 3.5, 3.4],
+            backgroundColor: '#27AE60'
+          },
+          {
+            label: '31-60 Days',
+            data: [1.4, 1.5, 1.5, 1.6, 1.6, 1.5, 1.6, 1.7, 1.6, 1.5, 1.5, 1.5],
+            backgroundColor: '#F39C12'
+          },
+          {
+            label: '61-90 Days',
+            data: [0.8, 0.8, 0.9, 0.9, 0.9, 0.9, 1.0, 1.0, 1.0, 0.9, 0.9, 0.9],
+            backgroundColor: '#E67E22'
+          },
+          {
+            label: '90+ Days',
+            data: [1.0, 1.1, 1.1, 1.2, 1.2, 1.3, 1.3, 1.4, 1.4, 1.3, 1.3, 1.4],
+            backgroundColor: '#E74C3C'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: { font: { size: 10 } }
+          }
+        },
+        scales: {
+          x: { stacked: true },
+          y: {
+            stacked: true,
+            ticks: {
+              callback: function(value) { return '$' + value + 'M'; }
+            }
+          }
+        }
+      }
+    });
+
+    // Chart D: AP Aging Breakdown (Stacked)
+    new Chart(document.getElementById('chartD'), {
+      type: 'bar',
+      data: {
+        labels: months,
+        datasets: [
+          {
+            label: 'Current (0-30)',
+            data: [2.0, 2.1, 2.1, 2.2, 2.3, 2.2, 2.4, 2.5, 2.4, 2.3, 2.2, 2.2],
+            backgroundColor: '#27AE60'
+          },
+          {
+            label: '31-60 Days',
+            data: [0.8, 0.8, 0.9, 0.9, 0.9, 0.9, 1.0, 1.0, 1.0, 0.9, 0.9, 0.9],
+            backgroundColor: '#F39C12'
+          },
+          {
+            label: '61-90 Days',
+            data: [0.4, 0.4, 0.4, 0.4, 0.5, 0.4, 0.5, 0.5, 0.5, 0.4, 0.4, 0.5],
+            backgroundColor: '#E67E22'
+          },
+          {
+            label: '90+ Days',
+            data: [0.3, 0.3, 0.3, 0.4, 0.4, 0.4, 0.4, 0.5, 0.5, 0.4, 0.4, 0.5],
+            backgroundColor: '#E74C3C'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: { font: { size: 10 } }
+          }
+        },
+        scales: {
+          x: { stacked: true },
+          y: {
+            stacked: true,
+            ticks: {
+              callback: function(value) { return '$' + value + 'M'; }
+            }
+          }
+        }
+      }
+    });
+
+    // Chart E: Working Capital Metrics — Monthly Trend
+    new Chart(document.getElementById('chartE'), {
+      type: 'line',
+      data: {
+        labels: months,
+        datasets: [
+          {
+            label: 'DSO',
+            data: [33, 33, 34, 34, 35, 34, 34, 35, 35, 34, 34, 34],
+            borderColor: '#2E86C1',
+            borderWidth: 2.5,
+            tension: 0.3,
+            pointRadius: 0
+          },
+          {
+            label: 'DPO',
+            data: [33, 32, 32, 32, 31, 32, 31, 31, 32, 32, 32, 32],
+            borderColor: '#27AE60',
+            borderWidth: 2.5,
+            tension: 0.3,
+            pointRadius: 0
+          },
+          {
+            label: 'CCC',
+            data: [36, 37, 37, 38, 38, 38, 39, 39, 38, 38, 38, 38],
+            borderColor: '#E74C3C',
+            borderWidth: 2.5,
+            tension: 0.3,
+            pointRadius: 0
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'top',
+            usePointStyle: true
+          }
+        },
+        scales: {
+          y: {
+            min: 25,
+            max: 45,
+            ticks: {
+              callback: function(value) { return value + ' days'; }
+            }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1280">
+  <title>Inventory Management — Crestline Distribution Group</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+/* ============================================================
+   Financial Dashboards — Power BI Wireframe Theme
+
+   Design constraints:
+   - Font: Segoe UI (Power BI native)
+   - Colors map 1:1 to a PBI theme.json
+   - Card-based layout (PBI visual containers)
+   - No effects that PBI cannot reproduce
+   ============================================================ */
+
+/* --- CSS Variables (maps to PBI theme.json) --- */
+:root {
+  /* Primary palette */
+  --color-primary:       #1B3A5C;   /* Dark navy — headers, titles */
+  --color-secondary:     #2E86C1;   /* Medium blue — primary data series */
+  --color-accent:        #5DADE2;   /* Light blue — secondary data */
+  --color-teal:          #17A589;   /* Teal — tertiary data */
+
+  /* Semantic colors */
+  --color-positive:      #27AE60;   /* Green — favorable KPIs */
+  --color-negative:      #E74C3C;   /* Red — unfavorable KPIs */
+  --color-warning:       #F39C12;   /* Amber — caution */
+  --color-neutral:       #85929E;   /* Gray — neutral/muted */
+
+  /* Data visualization palette (8 colors, PBI order) */
+  --data-1: #2E86C1;
+  --data-2: #E74C3C;
+  --data-3: #27AE60;
+  --data-4: #F39C12;
+  --data-5: #8E44AD;
+  --data-6: #E67E22;
+  --data-7: #1ABC9C;
+  --data-8: #34495E;
+
+  /* Surfaces */
+  --bg-page:             #F0F2F5;   /* Page canvas */
+  --bg-card:             #FFFFFF;   /* Visual container */
+  --bg-header:           #1B3A5C;   /* Top header bar */
+  --border-card:         #E5E8EC;   /* Card border */
+  --shadow-card:         0 1px 3px rgba(0,0,0,0.08);
+
+  /* Typography */
+  --font-family:         'Segoe UI', -apple-system, sans-serif;
+  --text-primary:        #2C3E50;
+  --text-secondary:      #6C757D;
+  --text-muted:          #ADB5BD;
+  --text-inverse:        #FFFFFF;
+}
+
+/* --- Reset --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Page Container (simulates PBI canvas at 1280x720) --- */
+.dashboard-page {
+  width: 1280px;
+  min-height: 720px;
+  margin: 0 auto;
+  background: var(--bg-page);
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- Header Bar --- */
+.page-header {
+  background: var(--bg-header);
+  color: var(--text-inverse);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+}
+
+.page-header h1 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.page-header .subtitle {
+  font-size: 11px;
+  color: rgba(255,255,255,0.65);
+  font-weight: 400;
+}
+
+/* --- Navigation Tabs --- */
+.page-nav {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--border-card);
+  display: flex;
+  padding: 0 24px;
+  gap: 0;
+}
+
+.page-nav a {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 10px 16px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.page-nav a:hover {
+  color: var(--text-primary);
+}
+
+.page-nav a.active {
+  color: var(--color-secondary);
+  border-bottom-color: var(--color-secondary);
+  font-weight: 600;
+}
+
+/* --- Content Area --- */
+.page-content {
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* --- Slicer Row (filter bar) --- */
+.slicer-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.slicer {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-family: var(--font-family);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: default;
+}
+
+.slicer .slicer-label {
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+
+.slicer .slicer-value {
+  font-weight: 500;
+}
+
+.slicer .slicer-arrow {
+  color: var(--text-muted);
+  font-size: 8px;
+}
+
+/* --- KPI Card Row --- */
+.kpi-row {
+  display: grid;
+  gap: 12px;
+}
+
+.kpi-row.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.kpi-row.cols-5 { grid-template-columns: repeat(5, 1fr); }
+.kpi-row.cols-6 { grid-template-columns: repeat(6, 1fr); }
+
+.kpi-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 6px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kpi-card .kpi-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+}
+
+.kpi-card .kpi-value {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.kpi-card .kpi-trend {
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.kpi-card .kpi-trend.positive { color: var(--color-positive); }
+.kpi-card .kpi-trend.negative { color: var(--color-negative); }
+.kpi-card .kpi-trend.neutral  { color: var(--color-neutral); }
+
+/* --- Chart Cards --- */
+.chart-row {
+  display: grid;
+  gap: 12px;
+}
+
+.chart-row.cols-2 { grid-template-columns: 1fr 1fr; }
+.chart-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.chart-row.split-60-40 { grid-template-columns: 3fr 2fr; }
+.chart-row.split-40-60 { grid-template-columns: 2fr 3fr; }
+.chart-row.full { grid-template-columns: 1fr; }
+
+.chart-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 6px;
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-card .chart-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.chart-card .chart-subtitle {
+  font-size: 10px;
+  color: var(--text-secondary);
+  margin-top: -8px;
+  margin-bottom: 12px;
+}
+
+.chart-card .chart-container {
+  flex: 1;
+  position: relative;
+  min-height: 180px;
+}
+
+.chart-card .chart-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* --- Table Visual --- */
+.table-visual {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.table-visual thead th {
+  background: var(--bg-page);
+  font-weight: 600;
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 2px solid var(--border-card);
+  color: var(--text-secondary);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.table-visual tbody td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border-card);
+  color: var(--text-primary);
+}
+
+.table-visual tbody tr:hover {
+  background: #F8F9FA;
+}
+
+.table-visual .number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.table-visual .positive { color: var(--color-positive); }
+.table-visual .negative { color: var(--color-negative); }
+
+/* --- Utility --- */
+.text-right { text-align: right; }
+.text-center { text-align: center; }
+.font-mono { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="dashboard-page">
+    <!-- Header Bar -->
+    <header class="page-header">
+      <div>
+        <h1>Crestline Distribution Group</h1>
+        <span class="subtitle">Financial Dashboards</span>
+      </div>
+      <div class="subtitle">Data through Dec 2025</div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="page-nav">
+      <a href="page1-executive.html">Executive Summary</a>
+      <a href="page2-sales.html">Sales Analysis</a>
+      <a href="page3-freight.html">Freight & Logistics</a>
+      <a href="page4-inventory.html" class="active">Inventory</a>
+      <a href="page5-cashflow.html">Cash Flow</a>
+    </nav>
+
+    <!-- Content Area -->
+    <div class="page-content">
+      <!-- Slicer Row -->
+      <div class="slicer-row">
+        <div class="slicer">
+          <span class="slicer-label">Snapshot</span>
+          <span class="slicer-value">Dec 2025</span>
+          <span class="slicer-arrow">▼</span>
+        </div>
+        <div class="slicer">
+          <span class="slicer-label">Category</span>
+          <span class="slicer-value">All</span>
+          <span class="slicer-arrow">▼</span>
+        </div>
+        <div class="slicer">
+          <span class="slicer-label">Warehouse</span>
+          <span class="slicer-value">All</span>
+          <span class="slicer-arrow">▼</span>
+        </div>
+      </div>
+
+      <!-- KPI Card Row -->
+      <div class="kpi-row cols-6">
+        <div class="kpi-card">
+          <span class="kpi-label">Inventory Value</span>
+          <span class="kpi-value">$4.8M</span>
+          <span class="kpi-trend neutral">▲ 3.2%</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Units on Hand</span>
+          <span class="kpi-value">42,150</span>
+          <span class="kpi-trend neutral">▲ 1.8%</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Turnover</span>
+          <span class="kpi-value">5.2x</span>
+          <span class="kpi-trend negative">▼ 0.3x</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Days of Supply</span>
+          <span class="kpi-value">70 days</span>
+          <span class="kpi-trend negative">▲ 4 days</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Slow-Moving SKUs</span>
+          <span class="kpi-value">18</span>
+          <span class="kpi-trend negative">▲ 3 SKUs</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Stockout SKUs</span>
+          <span class="kpi-value">5</span>
+          <span class="kpi-trend negative">▲ 2 SKUs</span>
+        </div>
+      </div>
+
+      <!-- Charts Row 1 -->
+      <div class="chart-row cols-2">
+        <div class="chart-card">
+          <div class="chart-title">Inventory Value Over Time</div>
+          <div class="chart-container">
+            <canvas id="chartA"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Inventory Turnover by Category</div>
+          <div class="chart-container">
+            <canvas id="chartB"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row 2 -->
+      <div class="chart-row split-60-40">
+        <div class="chart-card">
+          <div class="chart-title">Top 10 Products by Inventory Value</div>
+          <div class="chart-container">
+            <canvas id="chartC"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Inventory Value by Warehouse</div>
+          <div class="chart-container">
+            <canvas id="chartD"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row 3 - Table -->
+      <div class="chart-row full">
+        <div class="chart-card">
+          <div class="chart-title">Inventory Health by Category</div>
+          <table class="table-visual">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th class="number">Units</th>
+                <th class="number">Value</th>
+                <th class="number">Turnover</th>
+                <th class="number">Days of Supply</th>
+                <th class="number">Slow-Moving</th>
+                <th class="number">Stockouts</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Electrical Supplies</td>
+                <td class="number">9,450</td>
+                <td class="number">$1.12M</td>
+                <td class="number positive">6.1x</td>
+                <td class="number positive">60</td>
+                <td class="number">2</td>
+                <td class="number">0</td>
+              </tr>
+              <tr>
+                <td>Plumbing Materials</td>
+                <td class="number">8,120</td>
+                <td class="number">$0.88M</td>
+                <td class="number positive">5.8x</td>
+                <td class="number positive">63</td>
+                <td class="number">3</td>
+                <td class="number negative">1</td>
+              </tr>
+              <tr>
+                <td>HVAC Components</td>
+                <td class="number">7,680</td>
+                <td class="number">$0.92M</td>
+                <td class="number">4.9x</td>
+                <td class="number">74</td>
+                <td class="number">4</td>
+                <td class="number negative">1</td>
+              </tr>
+              <tr>
+                <td>Safety Equipment</td>
+                <td class="number">6,900</td>
+                <td class="number">$0.72M</td>
+                <td class="number positive">5.3x</td>
+                <td class="number">69</td>
+                <td class="number">3</td>
+                <td class="number negative">1</td>
+              </tr>
+              <tr>
+                <td>Fasteners & Hardware</td>
+                <td class="number">6,200</td>
+                <td class="number">$0.68M</td>
+                <td class="number">4.2x</td>
+                <td class="number negative">87</td>
+                <td class="number">4</td>
+                <td class="number negative">1</td>
+              </tr>
+              <tr>
+                <td>Lighting</td>
+                <td class="number">3,800</td>
+                <td class="number">$0.48M</td>
+                <td class="number negative">3.8x</td>
+                <td class="number negative">96</td>
+                <td class="number">2</td>
+                <td class="number negative">1</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Chart.js Global Defaults
+    Chart.defaults.font.family = "'Segoe UI', -apple-system, sans-serif";
+    Chart.defaults.font.size = 11;
+    Chart.defaults.color = '#6C757D';
+    Chart.defaults.plugins.tooltip.backgroundColor = '#2C3E50';
+    Chart.defaults.plugins.tooltip.titleFont = { size: 12, weight: '600' };
+    Chart.defaults.plugins.tooltip.bodyFont = { size: 11 };
+    Chart.defaults.plugins.tooltip.padding = 10;
+    Chart.defaults.plugins.tooltip.cornerRadius = 4;
+    Chart.defaults.scale.grid = { color: '#E5E8EC' };
+    Chart.defaults.scale.border = { display: false };
+
+    // Chart A: Inventory Value Over Time (Line/Area)
+    new Chart(document.getElementById('chartA'), {
+      type: 'line',
+      data: {
+        labels: ['Jan 23', 'Apr 23', 'Jul 23', 'Oct 23', 'Jan 24', 'Apr 24', 'Jul 24', 'Oct 24', 'Jan 25', 'Apr 25', 'Jul 25', 'Oct 25'],
+        datasets: [{
+          label: 'Inventory Value',
+          data: [3.6, 3.7, 3.5, 3.8, 3.9, 4.0, 3.8, 4.1, 4.3, 4.5, 4.4, 4.8],
+          borderColor: '#2E86C1',
+          backgroundColor: 'rgba(46,134,193,0.12)',
+          fill: true,
+          borderWidth: 2.5,
+          tension: 0.3,
+          pointRadius: 3,
+          pointBackgroundColor: '#2E86C1'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: {
+            min: 3,
+            max: 6,
+            ticks: {
+              callback: function(value) {
+                return '$' + value.toFixed(1) + 'M';
+              }
+            }
+          }
+        }
+      }
+    });
+
+    // Chart B: Inventory Turnover by Category (Bar)
+    // Conditional colors: >5.0 green, 4.0-5.0 amber, <4.0 red
+    new Chart(document.getElementById('chartB'), {
+      type: 'bar',
+      data: {
+        labels: ['Electrical', 'Plumbing', 'HVAC', 'Safety', 'Fasteners', 'Lighting'],
+        datasets: [{
+          data: [6.1, 5.8, 4.9, 5.3, 4.2, 3.8],
+          backgroundColor: ['#27AE60', '#27AE60', '#F39C12', '#27AE60', '#F39C12', '#E74C3C'],
+          borderRadius: 3
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: {
+            min: 0,
+            max: 8,
+            ticks: {
+              callback: function(value) {
+                return value + 'x';
+              }
+            }
+          }
+        }
+      }
+    });
+
+    // Chart C: Top 10 Products by Inventory Value (Horizontal Bar)
+    new Chart(document.getElementById('chartC'), {
+      type: 'bar',
+      data: {
+        labels: ['Industrial Circuit Breakers', 'Copper Pipe 1-inch', 'Commercial HVAC Filters', 'LED Panel Lights 4ft', 'Safety Harness Kits', 'PVC Conduit Bundle', 'Stainless Steel Bolts', 'Emergency Exit Signs', 'Wire Nuts Assorted', 'Duct Insulation Wrap'],
+        datasets: [{
+          data: [285, 248, 215, 192, 178, 165, 142, 128, 118, 105],
+          backgroundColor: '#2E86C1',
+          borderRadius: 3,
+          barThickness: 20
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          x: {
+            ticks: {
+              callback: function(value) {
+                return '$' + value + 'k';
+              }
+            }
+          }
+        }
+      }
+    });
+
+    // Chart D: Inventory Value by Warehouse (Doughnut)
+    new Chart(document.getElementById('chartD'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Dallas (DAL-01)', 'Houston (HOU-01)', 'San Antonio (SAT-01)'],
+        datasets: [{
+          data: [2.30, 1.54, 0.96],
+          backgroundColor: ['#2E86C1', '#27AE60', '#F39C12']
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '55%',
+        plugins: {
+          legend: {
+            position: 'right',
+            labels: {
+              usePointStyle: true,
+              font: { size: 10 }
+            }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

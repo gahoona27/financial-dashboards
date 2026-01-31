@@ -1,0 +1,42 @@
+/// Distribution centers. 3 locations: DAL-01 (Dallas, opened 2011), HOU-01 (Houston, opened 2016), SAT-01 (San Antonio, opened June 2024). SAT-01 has zero activity before June 2024. Key column: WarehouseID.
+table Warehouses
+	lineageTag: 9e803d32-8bcb-4634-b7ca-96d32e988b6d
+
+	column WarehouseID
+		dataType: string
+		lineageTag: e7e8e356-6b21-4d90-a385-e3d7e389ce0f
+		sourceColumn: WarehouseID
+
+	column WarehouseName
+		dataType: string
+		lineageTag: 6d7eba6c-6089-43de-b040-fcd417df8f0b
+		sourceColumn: WarehouseName
+
+	column City
+		dataType: string
+		lineageTag: 310e1c1d-6d6a-4547-a728-f4e54c087307
+		sourceColumn: City
+
+	column State
+		dataType: string
+		lineageTag: 438e40a9-c7ae-49e2-81ae-7473c8d3964d
+		sourceColumn: State
+
+	column Capacity
+		dataType: int64
+		lineageTag: 8138cb6f-768b-4b88-9f0b-26070b500e07
+		summarizeBy: none
+		sourceColumn: Capacity
+
+	partition Warehouses = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Projects\financial-dashboards\data\Warehouses.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"Capacity", Int64.Type}})
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+

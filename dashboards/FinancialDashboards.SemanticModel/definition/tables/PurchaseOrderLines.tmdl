@@ -1,0 +1,48 @@
+/// Purchase order line items. ~45,000 lines. UnitCost reflects cost inflation over time. LineTotal = Quantity * UnitCost. Key column: LineID.
+table PurchaseOrderLines
+	lineageTag: 9fc5d6e1-7ec2-4ed1-99d2-6685bd6fdc3d
+
+	column LineID
+		dataType: string
+		lineageTag: fb3ac9cf-728d-401c-94cf-56a6dac53ec6
+		sourceColumn: LineID
+
+	column POID
+		dataType: string
+		lineageTag: abc3165c-c5e5-4800-8399-6aa80e09ec40
+		sourceColumn: POID
+
+	column ProductID
+		dataType: string
+		lineageTag: 3646ee3a-457a-4372-93d5-2ac7e4c84c1f
+		sourceColumn: ProductID
+
+	column Quantity
+		dataType: int64
+		lineageTag: f5320031-be51-48b9-ae91-537bffdcfb33
+		sourceColumn: Quantity
+
+	column UnitCost
+		dataType: double
+		formatString: $#,##0.00
+		lineageTag: 81de3644-0187-4f70-9471-83e80a4bf53d
+		sourceColumn: UnitCost
+
+	column LineTotal
+		dataType: double
+		formatString: $#,##0.00
+		lineageTag: 95fd8b90-5409-4af0-809e-8ec9b8d52ac5
+		sourceColumn: LineTotal
+
+	partition PurchaseOrderLines = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Projects\financial-dashboards\data\PurchaseOrderLines.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"Quantity", Int64.Type}, {"UnitCost", type number}, {"LineTotal", type number}})
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,30 @@
+/// Freight carriers. 5 LTL carriers (ABF Freight, Old Dominion, XPO Logistics, FedEx Freight, Estes Express) plus Company Trucks for local delivery. Key column: CarrierID.
+table Carriers
+	lineageTag: 8706f838-e269-4efc-be9b-261244f43252
+
+	column CarrierID
+		dataType: string
+		lineageTag: 413a08cb-58f7-4d20-ac09-f339a582c398
+		sourceColumn: CarrierID
+
+	column CarrierName
+		dataType: string
+		lineageTag: 657d2304-5205-46ec-bbdb-341becad442d
+		sourceColumn: CarrierName
+
+	column ServiceType
+		dataType: string
+		lineageTag: 9fcb8e1f-9413-44ba-a773-295c9531d9ac
+		sourceColumn: ServiceType
+
+	partition Carriers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Projects\financial-dashboards\data\Carriers.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+				in
+				    Headers
+
+	annotation PBI_ResultType = Table
+

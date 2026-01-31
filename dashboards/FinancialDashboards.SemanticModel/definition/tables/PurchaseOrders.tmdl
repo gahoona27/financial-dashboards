@@ -1,0 +1,53 @@
+/// Purchase order headers. ~12,900 POs to 45 vendors across 2023-2025. Mirrors sales demand with a ~1 month lead. Links to Vendors and Warehouses (receiving location). Key column: POID.
+table PurchaseOrders
+	lineageTag: 5d1bb4a9-36d3-4fc2-a632-7c2b32dfd9a6
+
+	column POID
+		dataType: string
+		lineageTag: 4806eba2-f0e6-449b-917a-4b028e7130a9
+		sourceColumn: POID
+
+	column PODate
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 161d6415-0ba7-4a58-b3a0-b5a2e296e4eb
+		summarizeBy: none
+		sourceColumn: PODate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column VendorID
+		dataType: string
+		lineageTag: 259cab71-5d91-46e0-9b25-fe6eab53d059
+		sourceColumn: VendorID
+
+	column WarehouseID
+		dataType: string
+		lineageTag: 3239f8dc-bb54-4b68-b461-c6da060151c2
+		sourceColumn: WarehouseID
+
+	column POTotal
+		dataType: double
+		formatString: $#,##0.00
+		lineageTag: 22f66fe6-6851-4b64-bf9c-eb3ca9c36e86
+		sourceColumn: POTotal
+
+	column Status
+		dataType: string
+		lineageTag: 87710fbf-1dd5-4394-b4ce-c3f1a7c7af29
+		sourceColumn: Status
+
+	partition PurchaseOrders = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Projects\financial-dashboards\data\PurchaseOrders.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"PODate", type date}, {"POTotal", type number}})
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+

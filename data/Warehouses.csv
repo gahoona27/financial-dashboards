@@ -1,0 +1,4 @@
+WarehouseID,WarehouseName,City,State,Capacity
+DAL-01,Dallas Distribution Center,Dallas,TX,50000
+HOU-01,Houston Distribution Center,Houston,TX,35000
+SAT-01,San Antonio Distribution Center,San Antonio,TX,25000

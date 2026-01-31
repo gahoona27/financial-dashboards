@@ -1,0 +1,7 @@
+CarrierID,CarrierName,ServiceType
+CR-001,ABF Freight,LTL
+CR-002,Old Dominion,LTL
+CR-003,XPO Logistics,LTL
+CR-004,FedEx Freight,LTL
+CR-005,Estes Express,LTL
+CR-006,Company Trucks,Local

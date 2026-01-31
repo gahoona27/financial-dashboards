@@ -1,0 +1,48 @@
+/// Customer payments for sales orders. ~33,700 records. Not every order has a payment - missing payments represent bad debt (primarily from ~20 chronically slow-paying customers). Use PaymentDate vs OrderDate to calculate days to pay. Key column: PaymentID.
+table PaymentsReceived
+	lineageTag: 43324322-d5f4-4ddc-a63b-5a332356ab69
+
+	column PaymentID
+		dataType: string
+		lineageTag: 6ddbb85d-5904-4550-b11d-d0a2916175e0
+		sourceColumn: PaymentID
+
+	column PaymentDate
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 47b3ca05-e565-455a-a3ca-86d7af22c98e
+		summarizeBy: none
+		sourceColumn: PaymentDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: string
+		lineageTag: 88bfc6d2-6857-4496-967c-fd81ba34bdb3
+		sourceColumn: CustomerID
+
+	column OrderID
+		dataType: string
+		lineageTag: 78dfdd1e-5ff1-4a86-a62e-2225e5812544
+		sourceColumn: OrderID
+
+	column Amount
+		dataType: double
+		formatString: $#,##0.00
+		lineageTag: 92067603-31c2-46d6-ad08-6b654cbb3cc6
+		sourceColumn: Amount
+
+	partition PaymentsReceived = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Projects\financial-dashboards\data\PaymentsReceived.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"PaymentDate", type date}, {"Amount", type number}})
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+
